@@ -996,186 +996,239 @@ switchTab(state.activeTab || "live");
 renderAll();
 initFirebaseSync();
 </script>
-  <!-- DP (बैट्समैन और बॉलर) के लिए हल्का स्टाइल -->
+  <!-- CRICKET GAON: Auto Handover PIN + 4/6/OUT Flash + Three.js 3D Challenge -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <style>
-  .cg-dp-row { display:flex; gap:10px; align-items:center; margin:8px 0; }
-  .cg-dp-badge { display:flex; align-items:center; gap:6px; background:#0f172a; color:#fff; padding:6px 10px; border-radius:999px; font-size:12px; border:1px solid #334155; }
-  .cg-dp-badge svg { width:24px; height:24px; flex:0 0 auto; }
-  #cg-games-fab { position:fixed; right:16px; bottom:76px; z-index:9999; padding:12px 16px; border:0; border-radius:999px; background:linear-gradient(135deg,#1d4ed8,#e11d48); color:#fff; font-weight:800; box-shadow:0 8px 22px rgba(0,0,0,.35); }
-  #cg-game-modal { display:none; position:fixed; inset:0; z-index:10000; background:rgba(2,6,23,.88); padding:14px; overflow:auto; }
+  #cg-flash-overlay {
+    display: none; position: fixed; inset: 0; z-index: 20000;
+    pointer-events: none; align-items: center; justify-content: center;
+    background: rgba(2, 6, 23, 0.55);
+  }
+  #cg-flash-overlay.show { display: flex; }
+  #cg-flash-card {
+    padding: 28px 44px; border-radius: 24px; color: #fff; text-align: center;
+    font-weight: 900; box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+  }
+  #cg-flash-card.four { background: linear-gradient(135deg, #0284c7, #1d4ed8); border: 3px solid #7dd3fc; }
+  #cg-flash-card.six  { background: linear-gradient(135deg, #16a34a, #15803d); border: 3px solid #fde047; }
+  #cg-flash-card.out  { background: linear-gradient(135deg, #dc2626, #7f1d1d); border: 3px solid #fecaca; }
+  #cg-flash-main { font-size: 64px; line-height: 1; }
+  #cg-flash-sub  { margin-top: 10px; font-size: 20px; font-weight: 700; }
+
+  #cg-handover-bar {
+    margin: 10px 0; padding: 12px; border-radius: 14px;
+    background: #0f172a; color: #fff; border: 1px solid #334155;
+  }
+  #cg-games-fab {
+    position: fixed; right: 16px; bottom: 76px; z-index: 9999;
+    padding: 12px 18px; border: 0; border-radius: 999px;
+    background: linear-gradient(135deg, #1d4ed8, #9333ea);
+    color: #fff; font-weight: 800; box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+  }
+  #cg-game-modal {
+    display: none; position: fixed; inset: 0; z-index: 15000;
+    background: #020617; padding: 10px;
+  }
 </style>
 
-<!-- कोने में 3D गेम बटन (स्कोरिंग से पूरी तरह अलग) -->
-<button id="cg-games-fab" type="button" onclick="cgOpenGame()">Games</button>
+<div id="cg-flash-overlay">
+  <div id="cg-flash-card">
+    <div id="cg-flash-main">SIX!</div>
+    <div id="cg-flash-sub">बल्ले से बड़ा छक्का</div>
+  </div>
+</div>
 
-<!-- 3D गेम मोडल: 6 बॉल बैटिंग + 6 बॉल बॉलिंग -->
+<button id="cg-games-fab" type="button" onclick="cgOpen3DGame()">3D Games</button>
+
 <div id="cg-game-modal">
-  <div style="max-width:460px; margin:16px auto; background:#0f172a; color:#fff; border-radius:16px; padding:14px; border:1px solid #334155;">
-    <div style="display:flex; justify-content:space-between; align-items:center;">
-      <strong>CRICKET GAON — 3D (6 बैट + 6 बॉल)</strong>
-      <button type="button" onclick="cgCloseGame()" style="background:#334155; color:#fff; border:0; border-radius:8px; padding:6px 10px;">बंद करें</button>
+  <div style="max-width:680px;height:100%;margin:0 auto;display:flex;flex-direction:column;background:#0f172a;color:#fff;border-radius:16px;padding:12px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong>CRICKET GAON — 3D Batting & Bowling</strong>
+      <button type="button" onclick="cgClose3DGame()" style="background:#dc2626;color:#fff;border:0;border-radius:10px;padding:8px 14px;font-weight:800;">बंद करें</button>
     </div>
-
-    <div id="cg-g-hud" style="margin-top:8px; font-size:12px; color:#fde047; font-weight:700;">
-      मोड: बैटिंग | बॉल: 0/6 | रन: 0 | 4s: 0 | 6s: 0 | विकेट: 0
-    </div>
-
-    <canvas id="cg-g-canvas" width="360" height="220" style="width:100%; margin-top:8px; border-radius:12px; background:#0b192c; display:block;"></canvas>
-
-    <div id="cg-g-msg" style="margin-top:8px; font-size:12px; color:#e2e8f0; min-height:18px;">
-      पहले 6 बॉल बैटिंग करें, फिर 6 बॉल बॉलिंग।
-    </div>
-
-    <div style="display:flex; gap:8px; margin-top:10px;">
-      <button id="cg-g-action" type="button" onclick="cgGameAction()" style="flex:1; padding:11px; border:0; border-radius:10px; background:#2563eb; color:#fff; font-weight:800;">Bowl / Hit</button>
-      <button type="button" onclick="cgGameReset()" style="padding:11px; border:0; border-radius:10px; background:#475569; color:#fff; font-weight:700;">नया सेट</button>
+    <div id="cg-3d-hud" style="margin-top:8px;font-size:13px;color:#fde047;font-weight:700;">मोड: बैटिंग | बॉल: 0/6 | रन: 0 | विकेट: 0</div>
+    <div id="cg-3d-stage" style="flex:1;margin-top:8px;border-radius:12px;overflow:hidden;background:#064e3b;"></div>
+    <div style="display:flex;gap:8px;margin-top:10px;">
+      <button type="button" onclick="cg3DAction()" style="flex:1;padding:12px;border:0;border-radius:12px;background:#16a34a;color:#fff;font-weight:800;">शॉट / बॉल फेंकें</button>
+      <button type="button" onclick="cg3DReset()" style="padding:12px 16px;border:0;border-radius:12px;background:#334155;color:#fff;font-weight:700;">रीसेट</button>
     </div>
   </div>
 </div>
 
 <script>
 (() => {
-  // 1) बैट्समैन और बॉलर DP (SVG)
-  window.cgRenderPlayerDPs = function(targetId, batterName = 'Batter', bowlerName = 'Bowler') {
-    const el = document.getElementById(targetId);
-    if (!el) return;
-    el.innerHTML = `
-      <div class="cg-dp-row">
-        <div class="cg-dp-badge">
-          <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="17" fill="#1d4ed8"/><path d="M9 17a9 9 0 0 1 18 0H9z" fill="#facc15"/><circle cx="18" cy="20" r="6" fill="#fde68a"/><rect x="24" y="16" width="4" height="14" rx="1" fill="#f8fafc"/></svg>
-          <span>${batterName}</span>
-        </div>
-        <div class="cg-dp-badge">
-          <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="17" fill="#0f766e"/><circle cx="18" cy="16" r="6" fill="#fde68a"/><circle cx="27" cy="22" r="4.5" fill="#ef4444"/></svg>
-          <span>${bowlerName}</span>
-        </div>
-      </div>`;
+  let flashTimer = null, lastKey = '';
+
+  // 1) 4 / 6 / OUT बड़ा एनीमेशन
+  window.cgTriggerFlash = function(kind, sub) {
+    const ov = document.getElementById('cg-flash-overlay');
+    const card = document.getElementById('cg-flash-card');
+    const main = document.getElementById('cg-flash-main');
+    const subEl = document.getElementById('cg-flash-sub');
+    if (!ov || !card) return;
+    card.className = kind;
+    main.textContent = kind === 'out' ? 'OUT!' : (kind === 'four' ? '4 FOUR!' : '6 SIX!');
+    subEl.textContent = sub || '';
+    ov.classList.add('show');
+    clearTimeout(flashTimer);
+    flashTimer = setTimeout(() => ov.classList.remove('show'), 2200);
   };
 
-  // 2) लाइव बोर्ड लॉक: कीपैड सिर्फ़ क्विक मोड + 1 ही स्कोरर के पास
-  window.cgApplyScorerLock = function(activeTab, match, currentUid) {
-    const isQuick = activeTab === 'quick';
-    const owner = match && (match.scorerUid || match.createdBy);
-    const allowed = isQuick && (!owner || !currentUid || owner === currentUid);
-
-    document.querySelectorAll('[data-role="scorer-keypad"], #score-keypad, #quick-keypad').forEach((el) => {
-      el.style.display = allowed ? '' : 'none';
-    });
-    document.querySelectorAll('#tab-live [data-role="scorer-keypad"], #tab-live .live-keypad').forEach((el) => {
-      el.style.display = 'none';
-    });
+  window.cgWatchMatchEvent = function(match) {
+    if (!match) return;
+    const ev = String(match.lastBall || match.lastEvent || '').toUpperCase();
+    const key = `${match.id || 'm'}_${match.balls || 0}_${match.runs || 0}_${match.wickets || 0}_${ev}`;
+    if (key === lastKey) return;
+    lastKey = key;
+    if (ev === '6' || ev === 'SIX') window.cgTriggerFlash('six', 'बड़ा छक्का!');
+    else if (ev === '4' || ev === 'FOUR') window.cgTriggerFlash('four', 'शानदार चौका!');
+    else if (ev === 'W' || ev === 'OUT') window.cgTriggerFlash('out', 'विकेट गिर गया!');
   };
 
-  // 3) 5वें ओवर या ऑल-आउट पर दूसरी पारी का सेफ़ बटन
-  window.cgEnsureSecondInningsBtn = function(match, onStartSecondInnings) {
-    const wrap = document.getElementById('cg-innings-controls');
-    if (!wrap || !match) return;
-    const maxOvers = Number(match.oversLimit || 5);
-    const curOvers = Number(match.completedOvers || 0);
-    const allOut = Number(match.wickets || 0) >= Number(match.maxWickets || 10);
-    const isSecond = Number(match.innings || 1) >= 2;
+  // 2) ऑटो-जनरेट 6-अंक पिन से स्कोरर हैंडओवर (बिना लॉगिन)
+  window.cgMountHandoverPIN = function(match, onUnlocked) {
+    const host = document.getElementById('quickPanel') || document.getElementById('tab-quick');
+    if (!host || !match) return;
+    const matchId = match.id || match.matchId || 'live_match';
+    const pinKey = 'cg_pin_' + matchId;
+    const okKey  = 'cg_ok_' + matchId;
 
-    if (!isSecond && (curOvers >= maxOvers || allOut)) {
-      wrap.innerHTML = '<button type="button" id="cg-start-inn2" style="padding:10px 14px;border:0;border-radius:10px;background:#16a34a;color:#fff;font-weight:800;">दूसरी पारी शुरू करें</button>';
-      const btn = document.getElementById('cg-start-inn2');
-      if (btn) btn.onclick = () => onStartSecondInnings && onStartSecondInnings();
-    } else {
-      wrap.innerHTML = '';
+    let bar = document.getElementById('cg-handover-bar');
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = 'cg-handover-bar';
+      bar.innerHTML = `
+        <div style="font-size:13px;font-weight:800;margin-bottom:8px;">स्कोरर हैंडओवर पिन (चार्ज कम होने पर दोस्त को दें)</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="cg-gen-pin" type="button" style="padding:9px 12px;border:0;border-radius:8px;background:#eab308;color:#000;font-weight:800;">पिन निकालें</button>
+          <span id="cg-pin-show" style="align-self:center;font-weight:900;color:#fde047;"></span>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:8px;">
+          <input id="cg-pin-enter" inputmode="numeric" maxlength="6" placeholder="दोस्त का पिन डालें" style="flex:1;padding:9px;border-radius:8px;border:1px solid #475569;background:#1e293b;color:#fff;">
+          <button id="cg-pin-ok" type="button" style="padding:9px 14px;border:0;border-radius:8px;background:#16a34a;color:#fff;font-weight:800;">चालू करें</button>
+        </div>
+        <div id="cg-pin-msg" style="font-size:12px;margin-top:6px;color:#93c5fd;"></div>
+      `;
+      host.prepend(bar);
     }
+
+    document.getElementById('cg-gen-pin').onclick = () => {
+      const pin = String(Math.floor(100000 + Math.random() * 900000));
+      match.handoverPin = pin;
+      try { localStorage.setItem(pinKey, pin); sessionStorage.setItem(okKey, pin); } catch (e) {}
+      document.getElementById('cg-pin-show').textContent = 'PIN: ' + pin;
+      document.getElementById('cg-pin-msg').textContent = 'यह पिन दोस्त को बता दें; Firestore में भी सेव करें।';
+      if (typeof window.saveState === 'function') window.saveState();
+    };
+
+    document.getElementById('cg-pin-ok').onclick = () => {
+      const typed = String(document.getElementById('cg-pin-enter').value || '').trim();
+      const valid = String(match.handoverPin || localStorage.getItem(pinKey) || '').trim();
+      const msg = document.getElementById('cg-pin-msg');
+      if (typed && valid && typed === valid) {
+        try { sessionStorage.setItem(okKey, valid); } catch (e) {}
+        msg.textContent = 'पिन सही! अब आपके फ़ोन से रन बढ़ सकता है।';
+        if (typeof onUnlocked === 'function') onUnlocked();
+      } else {
+        msg.textContent = 'ग़लत पिन!';
+      }
+    };
   };
 
-  // 4) आइसोलेटेड 3D गेम (6 बैट + 6 बॉल, लैग-फ़्री)
-  let gMode = 'bat', gBall = 0, gRuns = 0, g4 = 0, g6 = 0, gW = 0;
-  let gPhase = 'idle', gY = 60, gR = 44, gRaf = null, gLast = 0;
+  // 3) Three.js 3D पिच, बॉलर, बैट्समैन और बॉल
+  let scene, camera, renderer, ball, batPivot, bowlerGroup, rafId;
+  const g3 = { mode: 'bat', ball: 0, runs: 0, wkts: 0, animT: 0 };
 
-  function gHud() {
-    const el = document.getElementById('cg-g-hud');
-    if (el) el.textContent = `मोड: ${gMode === 'bat' ? 'बैटिंग' : 'बॉलिंग'} | बॉल: ${gBall}/6 | रन: ${gRuns} | 4s: ${g4} | 6s: ${g6} | विकेट: ${gW}`;
+  function init3D() {
+    const stage = document.getElementById('cg-3d-stage');
+    if (!stage || !window.THREE || renderer) return;
+    scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0b3b24);
+    camera = new THREE.PerspectiveCamera(50, stage.clientWidth / Math.max(stage.clientHeight, 1), 0.1, 100);
+    camera.position.set(0, 5.5, 13);
+    camera.lookAt(0, 0.8, 0);
+
+    renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(stage.clientWidth, stage.clientHeight);
+    stage.innerHTML = '';
+    stage.appendChild(renderer.domElement);
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.9));
+    const dir = new THREE.DirectionalLight(0xffffff, 1.1);
+    dir.position.set(6, 12, 8);
+    scene.add(dir);
+
+    // पिच
+    const pitch = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.2, 18), new THREE.MeshStandardMaterial({ color: 0xd6b47a }));
+    pitch.position.y = -0.1;
+    scene.add(pitch);
+
+    // बॉलर (पीछे)
+    bowlerGroup = new THREE.Group();
+    const bBody = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.55, 1.8, 12), new THREE.MeshStandardMaterial({ color: 0x2563eb }));
+    bBody.position.y = 0.9;
+    const bHead = new THREE.Mesh(new THREE.SphereGeometry(0.42, 12, 12), new THREE.MeshStandardMaterial({ color: 0xf1c27d }));
+    bHead.position.y = 2.15;
+    bowlerGroup.add(bBody, bHead);
+    bowlerGroup.position.set(0, 0, -7.5);
+    scene.add(bowlerGroup);
+
+    // बैट्समैन + बैट (सामने)
+    const batMan = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.55, 1.8, 12), new THREE.MeshStandardMaterial({ color: 0x16a34a }));
+    batMan.position.set(0.8, 0.9, 6.8);
+    const helm = new THREE.Mesh(new THREE.SphereGeometry(0.44, 12, 12), new THREE.MeshStandardMaterial({ color: 0x1d4ed8 }));
+    helm.position.set(0.8, 2.15, 6.8);
+    batPivot = new THREE.Group();
+    batPivot.position.set(0.5, 1.2, 6.5);
+    const bat = new THREE.Mesh(new THREE.BoxGeometry(0.22, 1.6, 0.55), new THREE.MeshStandardMaterial({ color: 0xeab308 }));
+    bat.position.set(0, -0.5, -0.4);
+    batPivot.add(bat);
+    scene.add(batMan, helm, batPivot);
+
+    // बॉल
+    ball = new THREE.Mesh(new THREE.SphereGeometry(0.24, 14, 14), new THREE.MeshStandardMaterial({ color: 0xef4444 }));
+    ball.position.set(0, 1.4, -6.5);
+    scene.add(ball);
+
+    const loop = () => {
+      rafId = requestAnimationFrame(loop);
+      if (g3.animT > 0) {
+        g3.animT = Math.max(0, g3.animT - 0.04);
+        const p = 1 - g3.animT;
+        ball.position.z = -6.5 + p * 13.5;
+        ball.position.y = 1.4 + Math.sin(p * Math.PI) * 2.2;
+        batPivot.rotation.x = p > 0.7 ? -1.1 : 0.4;
+      }
+      renderer.render(scene, camera);
+    };
+    loop();
   }
 
-  window.cgOpenGame = function() {
+  window.cgOpen3DGame = function() {
     document.getElementById('cg-game-modal').style.display = 'block';
-    gHud(); gDraw();
+    setTimeout(init3D, 50);
   };
-
-  window.cgCloseGame = function() {
+  window.cgClose3DGame = function() {
     document.getElementById('cg-game-modal').style.display = 'none';
-    if (gRaf) { cancelAnimationFrame(gRaf); gRaf = null; }
-    gPhase = 'idle';
+    if (rafId) cancelAnimationFrame(rafId);
+    renderer = null;
   };
-
-  window.cgGameReset = function() {
-    if (gRaf) { cancelAnimationFrame(gRaf); gRaf = null; }
-    gMode = 'bat'; gBall = 0; gRuns = 0; g4 = 0; g6 = 0; gW = 0; gPhase = 'idle'; gY = 60; gR = 44;
-    document.getElementById('cg-g-msg').textContent = 'नया सेट शुरू! 6 बॉल बैटिंग करें।';
-    gHud(); gDraw();
+  window.cg3DAction = function() {
+    if (g3.ball >= 6) {
+      if (g3.mode === 'bat') { g3.mode = 'bowl'; g3.ball = 0; }
+      else return;
+    }
+    g3.ball += 1;
+    g3.animT = 1;
+    const pick = [0, 1, 2, 4, 6, 'OUT'][Math.floor(Math.random() * 6)];
+    if (pick === 'OUT') { g3.wkts += 1; window.cgTriggerFlash('out', '3D विकेट!'); }
+    else { g3.runs += pick; if (pick === 6) window.cgTriggerFlash('six', '3D छक्का!'); if (pick === 4) window.cgTriggerFlash('four', '3D चौका!'); }
+    document.getElementById('cg-3d-hud').textContent =
+      `मोड: ${g3.mode === 'bat' ? 'बैटिंग' : 'बॉलिंग'} | बॉल: ${g3.ball}/6 | रन: ${g3.runs} | विकेट: ${g3.wkts}`;
   };
-
-  window.cgGameAction = function() {
-    if (gPhase === 'idle') {
-      if (gBall >= 6) {
-        if (gMode === 'bat') { gMode = 'bowl'; gBall = 0; gPhase = 'idle'; gHud(); }
-        return;
-      }
-      gPhase = 'active'; gY = 60; gR = 46; gLast = 0;
-      document.getElementById('cg-g-msg').textContent = gMode === 'bat' ? 'सही टाइम पर फिर दबाएं (HIT)!' : 'विकेट के लिए सही टाइम पर दबाएं (BOWL)!';
-      const loop = (ts) => {
-        if (gPhase !== 'active') return;
-        if (ts - gLast >= 33) { // ~30 FPS
-          gLast = ts; gY += 3.6; gR = Math.max(12, gR - 1.1); gDraw();
-          if (gY >= 192) { gResolve(false); return; }
-        }
-        gRaf = requestAnimationFrame(loop);
-      };
-      gRaf = requestAnimationFrame(loop);
-      return;
-    }
-    if (gPhase === 'active') {
-      if (gRaf) { cancelAnimationFrame(gRaf); gRaf = null; }
-      gResolve(true);
-    }
+  window.cg3DReset = function() {
+    g3.mode = 'bat'; g3.ball = 0; g3.runs = 0; g3.wkts = 0; g3.animT = 0;
+    document.getElementById('cg-3d-hud').textContent = 'मोड: बैटिंग | बॉल: 0/6 | रन: 0 | विकेट: 0';
   };
-
-  function gResolve(pressed) {
-    gPhase = 'idle'; gBall += 1;
-    const diff = Math.abs(gY - 166);
-    if (gMode === 'bat') {
-      if (pressed && diff <= 14) { gRuns += 6; g6 += 1; document.getElementById('cg-g-msg').textContent = 'छक्का (6)!'; }
-      else if (pressed && diff <= 28) { gRuns += 4; g4 += 1; document.getElementById('cg-g-msg').textContent = 'चौका (4)!'; }
-      else if (pressed && diff <= 44) { gRuns += 2; document.getElementById('cg-g-msg').textContent = '2 रन!'; }
-      else { gW += 1; document.getElementById('cg-g-msg').textContent = 'आउट!'; }
-      if (gBall >= 6) {
-        gMode = 'bowl'; gBall = 0;
-        document.getElementById('cg-g-msg').textContent = 'बैटिंग खत्म! अब 6 बॉल बॉलिंग करें।';
-      }
-    } else {
-      if (pressed && diff <= 22) { gW += 1; document.getElementById('cg-g-msg').textContent = 'क्लीन बोल्ड / विकेट!'; }
-      else { gRuns += 1; document.getElementById('cg-g-msg').textContent = 'डॉट/1 रन बचाया।'; }
-      if (gBall >= 6) {
-        document.getElementById('cg-g-msg').textContent = `सेट पूरा! कुल ${gRuns} रन, ${g6} छक्के, ${g4} चौके, ${gW} विकेट।`;
-      }
-    }
-    gHud(); gDraw();
-  }
-
-  function gDraw() {
-    const c = document.getElementById('cg-g-canvas');
-    if (!c) return;
-    const ctx = c.getContext('2d');
-    ctx.fillStyle = '#15803d'; ctx.fillRect(0, 0, c.width, c.height);
-    ctx.fillStyle = '#c68b59';
-    ctx.beginPath(); ctx.moveTo(145, 55); ctx.lineTo(215, 55); ctx.lineTo(285, 220); ctx.lineTo(75, 220); ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = '#fde047'; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.arc(180, 166, gR, 0, Math.PI * 2); ctx.stroke();
-    ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(180, gY, 6, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#2563eb'; ctx.fillRect(164, 180, 32, 28);
-  }
-
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden && gPhase === 'active') window.cgCloseGame();
-  });
 })();
 </script>
-  
-</body>
-</html>

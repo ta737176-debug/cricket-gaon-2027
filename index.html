@@ -1232,3 +1232,93 @@ initFirebaseSync();
   };
 })();
 </script>
+  <!-- CRICKET GAON: Firebase Firestore Live Sync + Handover PIN Sync -->
+<script type="module">
+  import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import {
+    getFirestore, doc, setDoc, onSnapshot, serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDRcbPNCD6v9lLEpDWZo8rXxjovAL1Dvus",
+    authDomain: "cricket-gaon-2027.firebaseapp.com",
+    projectId: "cricket-gaon-2027",
+    storageBucket: "cricket-gaon-2027.firebasestorage.app",
+    messagingSenderId: "778650408395",
+    appId: "1:778650408395:web:712176a405c4bdfb71d24e",
+    measurementId: "G-594KEELWC4"
+  };
+
+  const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const liveRef = doc(db, "matches", "live");
+
+  let applyingRemote = false;
+
+  // 1) लोकल स्टेट को Firestore में भेजें (जब स्कोर या पिन बदले)
+  window.cgPushLiveMatch = async function(payload) {
+    if (applyingRemote || !payload) return;
+    try {
+      await setDoc(liveRef, {
+        ...payload,
+        updatedAt: serverTimestamp()
+      }, { merge: true });
+    } catch (e) {
+      console.warn("Firestore push failed:", e);
+    }
+  };
+
+  // 2) दूसरे फ़ोन में Firestore से लाइव स्कोर सुनें
+  onSnapshot(liveRef, (snap) => {
+    if (!snap.exists()) return;
+    const remote = snap.data();
+    if (!remote) return;
+
+    applyingRemote = true;
+    try {
+      window.__CG_REMOTE_MATCH__ = remote;
+      if (typeof window.cgWatchMatchEvent === "function") {
+        window.cgWatchMatchEvent(remote);
+      }
+      if (typeof window.cgOnRemoteMatch === "function") {
+        window.cgOnRemoteMatch(remote);
+      }
+    } finally {
+      setTimeout(() => { applyingRemote = false; }, 120);
+    }
+  });
+</script>
+
+<script>
+(() => {
+  // saveState() चले तो Firestore में भी मैच + handoverPin भेजें
+  const origSave = window.saveState;
+  if (typeof origSave === "function") {
+    window.saveState = function(...args) {
+      const res = origSave.apply(this, args);
+      try {
+        const st = window.state || {};
+        const active = (st.matches && st.matches[0]) || st.currentMatch || null;
+        if (active && typeof window.cgPushLiveMatch === "function") {
+          window.cgPushLiveMatch({
+            id: active.id || "live",
+            teamA: active.teamA || active.batTeam || "Team A",
+            teamB: active.teamB || active.bowlTeam || "Team B",
+            runs: Number(active.runs || 0),
+            wickets: Number(active.wickets || 0),
+            balls: Number(active.balls || 0),
+            target: active.target ?? null,
+            lastBall: active.lastBall || active.lastEvent || "",
+            handoverPin: active.handoverPin || localStorage.getItem("cg_pin_live_match") || ""
+          });
+        }
+      } catch (e) {}
+      return res;
+    };
+  }
+})();
+</script>
+  </body>
+</html>
+
+

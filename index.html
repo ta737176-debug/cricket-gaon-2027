@@ -1,129 +1,113 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>क्रिकेट गांव 2027 — Dream11</title>
-  <style>
-    :root {
-      --bg: #F3F5F9;
-      --surface: #FFFFFF;
-      --ink: #0F172A;
-      --muted: #475569;
-      --d11-red: #D91B24;
-      --d11-navy: #0B192C;
-      --pitch: #0F766E;
-      --gold: #F59E0B;
-      --border: #CBD5E1;
-      --bat-bg: #EFF6FF;
-      --bat-accent: #1D4ED8;
-      --bowl-bg: #ECFDF5;
-      --bowl-accent: #047857;
-      --six-bg: #FEF3C7;
-      --six-border: #D97706;
-      --four-bg: #E0F2FE;
-      --four-border: #0284C7;
-      --out-bg: #FEE2E2;
-      --out-border: #B91C1C;
-      --nb-bg: #F3E8FF;
-      --nb-border: #7E22CE;
-    }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: rgba(217,27,36,0.18); }
-    body { margin: 0; background: var(--bg); color: var(--ink); padding-bottom: 78px; }
-    header {
-      background: linear-gradient(135deg, var(--d11-red) 0%, var(--d11-navy) 100%);
-      color: #FFFFFF; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between;
-      gap: 8px; position: sticky; top: 0; z-index: 30; border-bottom: 3px solid var(--gold);
-    }
-    .profile-btn {
-      display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.18);
-      border: 1px solid rgba(255,255,255,0.4); color: #FFFFFF; padding: 6px 10px; border-radius: 999px;
-      font-size: 0.82rem; font-weight: 800; max-width: 175px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-    }
-    .header-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-    .brand-title { font-weight: 900; font-size: 0.98rem; white-space: nowrap; }
-    input, select { padding: 8px 10px; border-radius: 8px; border: 1.5px solid #94A3B8; font-size: 0.92rem; background: #FFFFFF; color: var(--ink); }
-    button { padding: 8px 11px; border-radius: 8px; cursor: pointer; font-weight: 700; background: var(--d11-navy); color: #FFFFFF; border: 1px solid var(--d11-navy); touch-action: manipulation; }
-    button:active { transform: scale(0.97); }
-    button.secondary { background: #E2E8F0; color: var(--ink); border-color: #CBD5E1; }
-    button.pitch-btn { background: var(--pitch); color: #FFFFFF; border: none; }
-    button.live-btn { background: var(--d11-red); color: #FFFFFF; border: none; }
-    button.warn-btn { background: #D97706; color: #FFFFFF; border: none; }
-    button.mini { padding: 6px 9px; font-size: 0.8rem; }
-    nav { display: flex; gap: 6px; overflow-x: auto; padding: 8px 10px; background: #FFFFFF; border-bottom: 2px solid #E2E8F0; }
-    nav button { background: #F1F5F9; color: var(--ink); border: 1px solid var(--border); white-space: nowrap; flex-shrink: 0; }
-    nav button.active { background: var(--d11-red); color: #FFFFFF; border-color: var(--d11-red); }
-    main { max-width: 980px; margin: 10px auto; padding: 0 10px 24px; }
-    .page { display: none; }
-    .page.active { display: block; }
-    .card { background: var(--surface); color: var(--ink); border: 1.5px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 12px; }
-    .alert-banner { background: #FEF3C7; border: 1.5px solid #D97706; color: #451A03; padding: 9px 12px; border-radius: 12px; margin-bottom: 10px; display: none; font-weight: 700; }
-    .inn-banner { background: #ECFDF5; border: 2px solid var(--pitch); color: #064E3B; padding: 11px; border-radius: 12px; margin: 10px 0; font-weight: 800; display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; }
-    .callout-box { display: none; text-align: center; border-radius: 16px; padding: 16px 12px; margin-bottom: 10px; font-weight: 900; border: 3px solid transparent; }
-    .callout-six { display: block; background: var(--six-bg); color: #111827; border-color: var(--six-border); font-size: 2.1rem; }
-    .callout-four { display: block; background: var(--four-bg); color: #0C4A6E; border-color: var(--four-border); font-size: 1.8rem; }
-    .callout-one { display: block; background: #EFF6FF; color: #1E3A8A; border-color: #93C5FD; font-size: 1rem; }
-    .callout-out { display: block; background: var(--out-bg); color: #7F1D1D; border-color: var(--out-border); font-size: 1.8rem; }
-    .callout-nb { display: block; background: var(--nb-bg); color: #4C1D95; border-color: var(--nb-border); font-size: 1.6rem; }
-    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .grid-pad { display: grid; grid-template-columns: repeat(auto-fill, minmax(66px, 1fr)); gap: 6px; margin: 8px 0; }
-    .scoreboard-top {
-      display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; text-align: center;
-      padding: 18px 10px; background: linear-gradient(135deg, var(--d11-navy) 0%, #1E293B 60%, var(--d11-red) 100%);
-      color: #FFFFFF; border-radius: 16px; border: 2px solid var(--d11-navy);
-    }
-    .team-logo { width: 58px; height: 58px; border-radius: 16px; margin: 0 auto 6px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 900; font-size: 1.15rem; }
-    .role-tag { font-weight: 800; font-size: 0.84rem; margin-bottom: 4px; }
-    .badge-live { background: var(--d11-red); color: #fff; padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 800; }
-    .badge-done { background: var(--pitch); color: #FFFFFF; padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; display: inline-block; white-space: nowrap; }
-    .score-big { font-size: 1.9rem; font-weight: 900; color: #FDE047; line-height: 1.1; }
-    .over-pill { display: inline-block; margin-top: 5px; padding: 3px 9px; border-radius: 999px; background: rgba(255,255,255,0.2); color: #FFFFFF; font-size: 0.85rem; font-weight: 800; }
-    .econ-corner { background: #FEF08A; color: #0F172A; border: 1.5px solid #CA8A04; padding: 3px 9px; border-radius: 999px; font-size: 0.8rem; font-weight: 900; white-space: nowrap; }
-    .muted { color: var(--muted); font-size: 0.86rem; }
-    .lock-note { background: #FEF3C7; border: 1.5px solid #D97706; color: #451A03; padding: 9px 12px; border-radius: 10px; margin: 8px 0; }
-    .team-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
-    .team-switch button { background: #E2E8F0; color: var(--ink); border: 1px solid var(--border); padding: 10px; border-radius: 10px; }
-    .team-switch button.active { background: var(--d11-navy); color: #FDE047; border-color: var(--d11-navy); }
-    .g-card { border: 1.5px solid var(--border); border-radius: 14px; padding: 12px; background: var(--surface); margin-top: 8px; }
-    .g-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid #E2E8F0; }
-    .g-row:last-child { border-bottom: none; }
-    .g-card .g-row:first-child { background: var(--bat-bg); border-left: 5px solid var(--bat-accent); border-radius: 8px; padding-left: 8px; }
-    .g-row.out-row { background: var(--out-bg); color: #7F1D1D; border-color: var(--out-border); padding: 7px 8px; border-radius: 8px; }
-    .g-meta { display: flex; justify-content: space-between; padding: 7px 0; border-top: 1px solid #E2E8F0; font-size: 0.88rem; }
-    .fow-box { margin-top: 8px; font-size: 0.85rem; line-height: 1.5; background: #F8FAFC; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); }
-    .over-box { background: var(--bowl-bg); border: 1px solid #A7F3D0; border-left: 5px solid var(--bowl-accent); color: var(--ink); border-radius: 12px; padding: 9px 11px; margin-bottom: 7px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .over-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 5px; }
-    .ball-trail { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
-    .ball-chip { min-width: 34px; height: 34px; padding: 0 7px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 900; border: 1.5px solid #94A3B8; background: #FFFFFF; color: var(--ink); }
-    .ball-chip.six { background: var(--six-bg); color: #111827; border-color: var(--six-border); }
-    .ball-chip.four { background: var(--four-bg); color: #0C4A6E; border-color: var(--four-border); }
-    .ball-chip.out { background: var(--out-bg); color: #7F1D1D; border-color: var(--out-border); }
-    .ball-chip.extra { background: var(--nb-bg); color: #4C1D95; border-color: var(--nb-border); }
-    .ball-chip.bye { background: #DBEAFE; color: #1E3A8A; border-color: #60A5FA; }
-    .avatar-wrap { position: relative; width: 42px; height: 42px; flex: 0 0 42px; cursor: pointer; }
-    .avatar-img { width: 42px; height: 42px; border-radius: 999px; object-fit: cover; border: 1.5px solid var(--d11-navy); background: #FFFFFF; display: block; }
-    .avatar-plus { position: absolute; right: -2px; bottom: -2px; width: 16px; height: 16px; border-radius: 999px; background: var(--d11-red); color: #FFFFFF; font-size: 11px; line-height: 16px; text-align: center; font-weight: 900; border: 1px solid #FFFFFF; }
-    .player-cell { display: flex; align-items: center; gap: 8px; }
-    .feed-img { width: 100%; max-height: 400px; object-fit: cover; border-radius: 10px; margin-top: 8px; }
-    .feed-video { width: 100%; max-height: 380px; border-radius: 10px; margin-top: 8px; background: #000; }
-    .cam-box { margin-top: 10px; padding: 10px; border: 1px dashed var(--pitch); border-radius: 12px; background: #F8FAFC; display: none; }
-    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
-    th, td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; font-size: 0.85rem; }
-    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.55); z-index: 60; align-items: center; justify-content: center; padding: 12px; }
-    .modal-backdrop.open { display: flex; }
-    .modal-card { background: #FFFFFF; border-radius: 16px; padding: 16px; width: 100%; max-width: 420px; border: 2px solid var(--d11-navy); }
-    .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
-    .shop-item { border: 1.5px solid var(--border); border-radius: 12px; padding: 10px; background: #F8FAFC; }
-    .bottom-bar {
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: #FFFFFF;
-      border-top: 2px solid var(--d11-navy); display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; padding: 6px;
-    }
-    .bottom-bar button { padding: 8px 4px; font-size: 0.78rem; border-radius: 10px; background: #F1F5F9; color: var(--ink); border: 1px solid var(--border); }
-    .bottom-bar button.active-b { background: var(--d11-red); color: #FFFFFF; border-color: var(--d11-red); }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>क्रिकेट गांव 2027 — Dream11</title>
+<style>
+:root {
+  --bg: #F3F5F9;
+  --surface: #FFFFFF;
+  --ink: #0F172A;
+  --muted: #475569;
+  --d11-red: #D91B24;
+  --d11-navy: #0B192C;
+  --pitch: #0F766E;
+  --gold: #F59E0B;
+  --border: #CBD5E1;
+  --bat-bg: #EFF6FF;
+  --bat-accent: #1D4ED8;
+  --bowl-bg: #ECFDF5;
+  --bowl-accent: #047857;
+  --six-bg: #FEF3C7;
+  --six-border: #D97706;
+  --four-bg: #E0F2FE;
+  --four-border: #0284C7;
+  --out-bg: #FEE2E2;
+  --out-border: #B91C1C;
+  --nb-bg: #F3E8FF;
+  --nb-border: #7E22CE;
+}
+  * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: rgba(217,27,36,0.18); }
+body { margin: 0; background: var(--bg); color: var(--ink); padding-bottom: 78px; }
+header { background: linear-gradient(135deg, var(--d11-red) 0%, var(--d11-navy) 100%); color: #FFFFFF; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; position: sticky; top: 0; z-index: 30; border-bottom: 3px solid var(--gold); }
+.profile-btn { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.4); color: #FFFFFF; padding: 6px 10px; border-radius: 999px; font-size: 0.82rem; font-weight: 800; max-width: 175px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.header-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.brand-title { font-weight: 900; font-size: 0.98rem; white-space: nowrap; }
+input, select { padding: 8px 10px; border-radius: 8px; border: 1.5px solid #94A3B8; font-size: 0.92rem; background: #FFFFFF; color: var(--ink); }
+button { padding: 8px 11px; border-radius: 8px; cursor: pointer; font-weight: 700; background: var(--d11-navy); color: #FFFFFF; border: 1px solid var(--d11-navy); touch-action: manipulation; }
+button:active { transform: scale(0.97); }
+  button.secondary { background: #E2E8F0; color: var(--ink); border-color: #CBD5E1; }
+button.pitch-btn { background: var(--pitch); color: #FFFFFF; border: none; }
+button.live-btn { background: var(--d11-red); color: #FFFFFF; border: none; }
+button.warn-btn { background: #D97706; color: #FFFFFF; border: none; }
+button.mini { padding: 6px 9px; font-size: 0.8rem; }
+nav { display: flex; gap: 6px; overflow-x: auto; padding: 8px 10px; background: #FFFFFF; border-bottom: 2px solid #E2E8F0; }
+nav button { background: #F1F5F9; color: var(--ink); border: 1px solid var(--border); white-space: nowrap; flex-shrink: 0; }
+nav button.active { background: var(--d11-red); color: #FFFFFF; border-color: var(--d11-red); }
+main { max-width: 980px; margin: 10px auto; padding: 0 10px 24px; }
+.page { display: none; }
+.page.active { display: block; }
+.card { background: var(--surface); color: var(--ink); border: 1.5px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+.alert-banner { background: #FEF3C7; border: 1.5px solid #D97706; color: #451A03; padding: 9px 12px; border-radius: 12px; margin-bottom: 10px; display: none; font-weight: 700; }
+.inn-banner { background: #ECFDF5; border: 2px solid var(--pitch); color: #064E3B; padding: 11px; border-radius: 12px; margin: 10px 0; font-weight: 800; display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; }
+.callout-box { display: none; text-align: center; border-radius: 16px; padding: 16px 12px; margin-bottom: 10px; font-weight: 900; border: 3px solid transparent; }
+.callout-six { display: block; background: var(--six-bg); color: #111827; border-color: var(--six-border); font-size: 2.1rem; }
+.callout-four { display: block; background: var(--four-bg); color: #0C4A6E; border-color: var(--four-border); font-size: 1.8rem; }
+  .callout-one { display: block; background: #EFF6FF; color: #1E3A8A; border-color: #93C5FD; font-size: 1rem; }
+.callout-out { display: block; background: var(--out-bg); color: #7F1D1D; border-color: var(--out-border); font-size: 1.8rem; }
+.callout-nb { display: block; background: var(--nb-bg); color: #4C1D95; border-color: var(--nb-border); font-size: 1.6rem; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.grid-pad { display: grid; grid-template-columns: repeat(auto-fill, minmax(66px, 1fr)); gap: 6px; margin: 8px 0; }
+.scoreboard-top { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; text-align: center; padding: 18px 10px; background: linear-gradient(135deg, var(--d11-navy) 0%, #1E293B 60%, var(--d11-red) 100%); color: #FFFFFF; border-radius: 16px; border: 2px solid var(--d11-navy); }
+.team-logo { width: 58px; height: 58px; border-radius: 16px; margin: 0 auto 6px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 900; font-size: 1.15rem; }
+.role-tag { font-weight: 800; font-size: 0.84rem; margin-bottom: 4px; }
+.badge-live { background: var(--d11-red); color: #fff; padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 800; }
+.badge-done { background: var(--pitch); color: #FFFFFF; padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; display: inline-block; white-space: nowrap; }
+.score-big { font-size: 1.9rem; font-weight: 900; color: #FDE047; line-height: 1.1; }
+.over-pill { display: inline-block; margin-top: 5px; padding: 3px 9px; border-radius: 999px; background: rgba(255,255,255,0.2); color: #FFFFFF; font-size: 0.85rem; font-weight: 800; }
+  .econ-corner { background: #FEF08A; color: #0F172A; border: 1.5px solid #CA8A04; padding: 3px 9px; border-radius: 999px; font-size: 0.8rem; font-weight: 900; white-space: nowrap; }
+.muted { color: var(--muted); font-size: 0.86rem; }
+.lock-note { background: #FEF3C7; border: 1.5px solid #D97706; color: #451A03; padding: 9px 12px; border-radius: 10px; margin: 8px 0; }
+.team-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+.team-switch button { background: #E2E8F0; color: var(--ink); border: 1px solid var(--border); padding: 10px; border-radius: 10px; }
+.team-switch button.active { background: var(--d11-navy); color: #FDE047; border-color: var(--d11-navy); }
+.g-card { border: 1.5px solid var(--border); border-radius: 14px; padding: 12px; background: var(--surface); margin-top: 8px; }
+.g-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid #E2E8F0; }
+.g-row:last-child { border-bottom: none; }
+.g-card .g-row:first-child { background: var(--bat-bg); border-left: 5px solid var(--bat-accent); border-radius: 8px; padding-left: 8px; }
+.g-row.out-row { background: var(--out-bg); color: #7F1D1D; border-color: var(--out-border); padding: 7px 8px; border-radius: 8px; }
+.g-meta { display: flex; justify-content: space-between; padding: 7px 0; border-top: 1px solid #E2E8F0; font-size: 0.88rem; }
+.fow-box { margin-top: 8px; font-size: 0.85rem; line-height: 1.5; background: #F8FAFC; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); }
+  .over-box { background: var(--bowl-bg); border: 1px solid #A7F3D0; border-left: 5px solid var(--bowl-accent); color: var(--ink); border-radius: 12px; padding: 9px 11px; margin-bottom: 7px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.over-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 5px; }
+.ball-trail { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.ball-chip { min-width: 34px; height: 34px; padding: 0 7px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 900; border: 1.5px solid #94A3B8; background: #FFFFFF; color: var(--ink); }
+.ball-chip.six { background: var(--six-bg); color: #111827; border-color: var(--six-border); }
+.ball-chip.four { background: var(--four-bg); color: #0C4A6E; border-color: var(--four-border); }
+.ball-chip.out { background: var(--out-bg); color: #7F1D1D; border-color: var(--out-border); }
+.ball-chip.extra { background: var(--nb-bg); color: #4C1D95; border-color: var(--nb-border); }
+.ball-chip.bye { background: #DBEAFE; color: #1E3A8A; border-color: #60A5FA; }
+.avatar-wrap { position: relative; width: 42px; height: 42px; flex: 0 0 42px; cursor: pointer; }
+.avatar-img { width: 42px; height: 42px; border-radius: 999px; object-fit: cover; border: 1.5px solid var(--d11-navy); background: #FFFFFF; display: block; }
+.avatar-plus { position: absolute; right: -2px; bottom: -2px; width: 16px; height: 16px; border-radius: 999px; background: var(--d11-red); color: #FFFFFF; font-size: 11px; line-height: 16px; text-align: center; font-weight: 900; border: 1px solid #FFFFFF; }
+.player-cell { display: flex; align-items: center; gap: 8px; }
+.feed-img { width: 100%; max-height: 400px; object-fit: cover; border-radius: 10px; margin-top: 8px; }
+.feed-video { width: 100%; max-height: 380px; border-radius: 10px; margin-top: 8px; background: #000; }
+.cam-box { margin-top: 10px; padding: 10px; border: 1px dashed var(--pitch); border-radius: 12px; background: #F8FAFC; display: none; }
+table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+th, td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; font-size: 0.85rem; }
+.modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.55); z-index: 60; align-items: center; justify-content: center; padding: 12px; }
+.modal-backdrop.open { display: flex; }
+.modal-card { background: #FFFFFF; border-radius: 16px; padding: 16px; width: 100%; max-width: 420px; border: 2px solid var(--d11-navy); }
+.shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+.shop-item { border: 1.5px solid var(--border); border-radius: 12px; padding: 10px; background: #F8FAFC; }
+.bottom-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: #FFFFFF; border-top: 2px solid var(--d11-navy); display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; padding: 6px; }
+.bottom-bar button { padding: 8px 4px; font-size: 0.78rem; border-radius: 10px; background: #F1F5F9; color: var(--ink); border: 1px solid var(--border); }
+.bottom-bar button.active-b { background: var(--d11-red); color: #FFFFFF; border-color: var(--d11-red); }
+</style>
 </head>
 <body>
-
 <header>
   <button type="button" id="profileCorner" class="profile-btn" onclick="openProfileModal()">👤 प्रोफ़ाइल</button>
   <div class="brand-title">🏏 क्रिकेट गांव</div>
@@ -132,7 +116,6 @@
     <button type="button" class="secondary mini" onclick="enableAlertSoundAndNotify()">🔔</button>
   </div>
 </header>
-
 <div id="profileModal" class="modal-backdrop" onclick="if(event.target===this)closeProfileModal()">
   <div class="modal-card">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
@@ -140,13 +123,15 @@
       <button type="button" class="secondary mini" onclick="closeProfileModal()">✕</button>
     </div>
     <div id="profileStatusText" class="muted" style="margin-bottom:8px;">लॉगिन नहीं है।</div>
+    <div class="row" style="margin-bottom:8px;">
+      <button type="button" class="live-btn" style="width:100%;" onclick="loginWithGoogle()">Google से लॉगिन करें (लाइव स्कोरिंग के लिए)</button>
+    </div>
     <div class="row">
       <input id="emailInput" type="email" placeholder="name@gmail.com" style="flex:1;" />
-      <button type="button" class="pitch-btn" onclick="loginUser()">लॉगिन</button>
+      <button type="button" class="pitch-btn" onclick="loginUser()">सेव</button>
     </div>
   </div>
 </div>
-
 <nav id="tabs">
   <button type="button" class="active" data-page="live">1. लाइव स्कोर</button>
   <button type="button" data-page="quick">2. क्विक मोड</button>
@@ -155,12 +140,10 @@
   <button type="button" data-page="videos">5. वीडियो हाइलाइट</button>
   <button type="button" data-page="completed">6. कंप्लीट (30 दिन)</button>
 </nav>
-
 <main>
   <div id="liveAlertBanner" class="alert-banner"></div>
   <div id="eventCallout" class="callout-box"></div>
   <input id="avatarFileInput" type="file" accept="image/*" style="display:none;" onchange="handleAvatarUpload(event)" />
-
   <section id="page-live" class="page active">
     <div class="card">
       <h3>आज के लाइव मैच (बड़ा स्कोरबोर्ड • नीचे स्क्रॉल पर इकोनॉमी)</h3>
@@ -168,7 +151,6 @@
     </div>
     <div id="liveDetail" class="card" style="display:none;"></div>
   </section>
-
   <section id="page-quick" class="page">
     <div class="card">
       <h3>क्विक मोड (1-बार PIN • S/R डिफ़ॉल्ट OFF • Econ हमेशा ON)</h3>
@@ -183,692 +165,836 @@
     </div>
     <div id="quickPanel" class="card" style="display:none;"></div>
   </section>
-
-  <section id="page-player" class="page">
+    <section id="page-player" class="page">
     <div class="card">
-      <h3>प्लेयर मोड (8-ओवर / टाइम / लीग • Econ हमेशा ON)</h3>
+      <h3>प्लेयर मोड (1-बार PIN • S/R डिफ़ॉल्ट OFF • Econ हमेशा ON)</h3>
       <div class="row">
-        <select id="pFormat" onchange="togglePlayerFormatFields()">
-          <option value="SINGLE">सिंगल मैच</option>
-          <option value="TIMED">टाइम मैच (1–2 घंटा)</option>
-          <option value="LEAGUE">लीग / टूर्नामेंट (1–10 दिन)</option>
-        </select>
-        <input id="pLeague" placeholder="लीग/मैच नाम" />
-        <select id="pDuration">
-          <option value="8 ओवर">8 ओवर</option><option value="12 ओवर">12 ओवर</option><option value="20 ओवर">20 ओवर</option>
-          <option value="1 घंटा">1 घंटा</option><option value="1.5 घंटा">1.5 घंटा</option><option value="2 घंटा">2 घंटा</option>
-          <option value="1 दिन">1 दिन</option><option value="3 दिन">3 दिन</option><option value="5 दिन">5 दिन</option><option value="10 दिन">10 दिन</option>
-        </select>
         <input id="pTeamA" placeholder="टीम A" />
         <input id="pTeamB" placeholder="टीम B" />
         <select id="pTossWin"><option value="A">टॉस: टीम A</option><option value="B">टॉस: टीम B</option></select>
         <select id="pTossChoice"><option value="Batting">बैटिंग</option><option value="Bowling">बॉलिंग</option></select>
         <input id="pOvers" type="number" value="8" min="1" max="50" style="width:76px;" />
-        <button type="button" class="pitch-btn" onclick="createPlayerMatch()">शुरू करें</button>
+        <button type="button" class="pitch-btn" onclick="createPlayerMatch()">प्लेयर मैच बनाएं</button>
       </div>
     </div>
     <div id="playerPanel" class="card" style="display:none;"></div>
   </section>
-
   <section id="page-photos" class="page">
     <div class="card">
-      <h3>ग्रुप फ़ोटो फ़ीड (30 दिन सुरक्षित)</h3>
+      <h3>फ़ोटो फ़ीड</h3>
       <div class="row">
-        <input id="photoCaption" placeholder="कैप्शन" style="flex:1;" />
+        <input id="photoCaption" placeholder="फ़ोटो कैप्शन..." style="flex:1;" />
         <input id="photoFile" type="file" accept="image/*" />
         <button type="button" class="pitch-btn" onclick="addPhotoPost()">पोस्ट करें</button>
+        <button type="button" class="secondary" onclick="openCamera('photo')">📷 कैमरा</button>
       </div>
+      <div id="camBoxPhoto" class="cam-box"></div>
     </div>
-    <div id="photoList"></div>
+    <div id="photoFeed"></div>
   </section>
-
-  <section id="page-videos" class="page">
+    <section id="page-videos" class="page">
     <div class="card">
-      <h3>ग्रुप वीडियो हाइलाइट (कैमरा + MP4 • 30 दिन सुरक्षित)</h3>
+      <h3>वीडियो हाइलाइट फ़ीड</h3>
       <div class="row">
-        <input id="videoTitle" placeholder="शीर्षक" />
-        <input id="videoUrl" placeholder="MP4 लिंक" style="flex:1;" />
-        <button type="button" class="pitch-btn" onclick="addVideoPost()">लिंक जोड़ें</button>
-        <button type="button" class="live-btn" id="camStartBtn" onclick="startCameraRecording()">📹 कैमरा</button>
-        <button type="button" class="warn-btn" id="camStopBtn" onclick="stopCameraRecording()" style="display:none;">⏹️ सेव</button>
-        <button type="button" class="secondary" id="camCancelBtn" onclick="closeCameraRecording()" style="display:none;">बंद</button>
+        <input id="videoCaption" placeholder="वीडियो कैप्शन..." style="flex:1;" />
+        <input id="videoFile" type="file" accept="video/*" />
+        <button type="button" class="pitch-btn" onclick="addVideoPost()">अपलोड करें</button>
+        <button type="button" class="secondary" onclick="openCamera('video')">🎥 रिकॉर्ड</button>
       </div>
-      <div id="camBox" class="cam-box">
-        <div id="camStatus" class="muted" style="font-weight:700;margin-bottom:6px;">कैमरा तैयार...</div>
-        <video id="camPreview" class="feed-video" autoplay muted playsinline></video>
-      </div>
+      <div id="camBoxVideo" class="cam-box"></div>
     </div>
-    <div id="videoList"></div>
+    <div id="videoFeed"></div>
   </section>
-
   <section id="page-completed" class="page">
     <div class="card">
       <h3>कंप्लीट मैच (30 दिन तक सुरक्षित)</h3>
-      <div id="completedList" class="muted">कोई पूरा हुआ मैच नहीं मिला।</div>
-    </div>
-    <div id="completedDetail" class="card" style="display:none;"></div>
-  </section>
-
-  <section id="page-india" class="page">
-    <div class="card">
-      <h3>🇮🇳 इंडिया लाइव मैच स्कोर (API / नोट)</h3>
-      <div class="muted" style="margin-bottom:8px;">बाहर के इंटरनेशनल मैच के लिए यहाँ Cricket API/Widget लिंक या नोट सेव करें।</div>
-      <div class="row">
-        <input id="indiaNoteInput" placeholder="जैसे: IND vs AUS — API नोट" style="flex:1;" />
-        <button type="button" class="pitch-btn" onclick="saveIndiaNote()">सेव करें</button>
-      </div>
-      <div id="indiaNoteDisplay" class="fow-box" style="margin-top:10px;">अभी कोई इंडिया मैच नोट सेव नहीं है।</div>
-    </div>
-  </section>
-
-  <section id="page-shop" class="page">
-    <div class="card">
-      <h3>🛍️ क्रिकेट सामान / ड्रेस / बैट</h3>
-      <div class="row" style="margin-bottom:10px;">
-        <input id="shopName" placeholder="सामान (जैसे बैट / ड्रेस)" />
-        <input id="shopPrice" placeholder="कीमत" style="width:120px;" />
-        <input id="shopLink" placeholder="लिंक" style="flex:1;" />
-        <button type="button" class="pitch-btn" onclick="addShopItem()">जोड़ें</button>
-      </div>
-      <div id="shopList" class="shop-grid"></div>
+      <div id="completedList" class="muted">अभी कोई कंप्लीट मैच नहीं है।</div>
     </div>
   </section>
 </main>
-
-<div class="bottom-bar" id="bottomBar">
-  <button type="button" class="active-b" data-bpage="live" onclick="openTab('live')">🏏 लाइव</button>
-  <button type="button" data-bpage="india" onclick="openTab('india')">🇮🇳 इंडिया</button>
-  <button type="button" data-bpage="shop" onclick="openTab('shop')">🛍️ शॉप</button>
-  <button type="button" data-bpage="whatsapp" onclick="openWhatsAppChannel()">💬 WhatsApp</button>
+<div class="bottom-bar">
+  <button type="button" data-page="live" class="active-b">लाइव</button>
+  <button type="button" data-page="quick">क्विक</button>
+  <button type="button" data-page="player">प्लेयर</button>
+  <button type="button" data-page="completed">कंप्लीट</button>
 </div>
-
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
-const DAY_MS = 24 * 60 * 60 * 1000;
-const STORAGE_KEY = "cg_state_2027_v19_stable";
-const BALL_BUTTONS = ["0","1","2","3","4","6","W","WD","WD+1","WD+2","WD+3","WD+4","NB","NB+1","NB+2","NB+4","B1","B2","B3","B4"];
-let soundReady = false, eventTimer = null, pendingAvatarTarget = null, persistTimer = null, renderQueued = false;
-let camStream = null, mediaRecorder = null, recordedChunks = [];
-const bc = ("BroadcastChannel" in window) ? new BroadcastChannel("cg_live_2027_v19") : null;
+const FIREBASE_CONFIG = {
+  apiKey: "",
+  authDomain: "",
+  databaseURL: "https://cricket-gaon-2027-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "cricket-gaon-2027",
+  storageBucket: "",
+  messagingSenderId: "",
+  appId: ""
+};
+const STORAGE_KEY = "cricket_gaon_d11_v1";
+const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
+const MASTER_PIN_HASH = "1725464617";
+const TEAM_PALETTE = [
+  { name: "Dream Red", color: "#D91B24" },
+  { name: "Royal Navy", color: "#0B192C" },
+  { name: "Pitch Teal", color: "#0F766E" },
+  { name: "Gold Rush", color: "#B45309" },
+  { name: "Purple XI", color: "#6D28D9" },
+  { name: "Sky Strikers", color: "#0369A1" }
+];
+  let dbRef = null;
+let firebaseAuth = null;
+let isApplyingRemote = false;
+let lastAlertSig = "";
+let alertAudioCtx = null;
+let activeCamStream = null;
+let activeCamRecorder = null;
+let activeCamChunks = [];
+let pendingAvatarTarget = null;
+let selectedLiveMatchId = null;
 
-const BATSMAN_AVATAR = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><circle cx="40" cy="40" r="38" fill="#0B192C"/><path d="M13 73c3-16 14-23 27-23s24 7 27 23" fill="#FFFFFF"/><circle cx="40" cy="39" r="14" fill="#F4D7B6"/><circle cx="35" cy="38" r="1.9" fill="#0F172A"/><circle cx="45" cy="38" r="1.9" fill="#0F172A"/><path d="M21 36c0-15 8-23 19-23s19 8 19 23v3H21z" fill="#D91B24"/><path d="M27 42h26M29 47h22" stroke="#CBD5E1" stroke-width="2.4" stroke-linecap="round"/><rect x="57" y="45" width="7" height="26" rx="2" transform="rotate(-24 60 58)" fill="#F59E0B" stroke="#78350F" stroke-width="1.5"/></svg>');
-const BOWLER_AVATAR = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><circle cx="40" cy="40" r="38" fill="#047857"/><path d="M14 72c3-15 13-22 26-22s23 7 26 22" fill="#FFFFFF"/><circle cx="40" cy="34" r="13" fill="#F4D7B6"/><circle cx="35" cy="33" r="1.8" fill="#0F172A"/><circle cx="45" cy="33" r="1.8" fill="#0F172A"/><circle cx="62" cy="56" r="12" fill="#22C55E" stroke="#FFFFFF" stroke-width="2.2"/><path d="M52 51q10 5 18 14" stroke="#FFFFFF" stroke-width="2.2" fill="none"/></svg>');
-
+function defaultState() {
+  return {
+    user: null,
+    pinHash: MASTER_PIN_HASH,
+    unlockedMatches: {},
+    activeTab: "live",
+    showStrikeRate: false,
+    matches: [],
+    photos: [],
+    videos: [],
+    updatedAt: 0
+  };
+}
 function loadState() {
-  return JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {
-    user: null, selectedLiveId: null, selectedCompletedId: null, liveBoardSide: "A", completedBoardSide: "A",
-    showQuickSR: false, matches: [], photos: [], videos: [], shop: [
-      { id: 1, name: "टेनिस बॉल जर्सी (ड्रेस)", price: "₹450", link: "https://whatsapp.com" },
-      { id: 2, name: "पॉपुलर विलो बैट", price: "₹1100", link: "https://whatsapp.com" }
-    ],
-    indiaNote: "", whatsappChannel: "https://whatsapp.com/channel/",
-    playedSound: {}, lastAlert: "", lastEvent: null, updatedAt: 0
-  };
-}
-let state = loadState();
-state.showQuickSR = false;
-
-function persistNow(broadcast = true) {
-  const now = Date.now();
-  state.updatedAt = now;
-  state.matches = state.matches.filter(m => m.status !== "COMPLETED" || (m.expiresAt || now + 1) > now);
-  state.videos = (state.videos || []).filter(v => !v.expiresAt || v.expiresAt > now);
-  state.photos = (state.photos || []).filter(p => !p.expiresAt || p.expiresAt > now);
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-  if (broadcast && bc) { try { bc.postMessage({ updatedAt: now, lastEvent: state.lastEvent }); } catch (e) {} }
-}
-function save(immediatePersist = false) {
-  if (!renderQueued) { renderQueued = true; requestAnimationFrame(() => { renderQueued = false; renderAll(); }); }
-  clearTimeout(persistTimer);
-  if (immediatePersist) persistNow(true);
-  else persistTimer = setTimeout(() => persistNow(true), 80);
-}
-window.addEventListener("storage", (ev) => {
-  if (ev.key === STORAGE_KEY && ev.newValue) {
-    const incoming = JSON.parse(ev.newValue);
-    if ((incoming.updatedAt || 0) > (state.updatedAt || 0)) {
-      const prevEvt = state.lastEvent?.ts || 0; state = incoming;
-      if (state.lastEvent && state.lastEvent.ts > prevEvt) triggerBallCallout(state.lastEvent.type, state.lastEvent.team);
-      save(false);
-    }
-  }
-});
-if (bc) {
-  bc.onmessage = () => {
-    const incoming = loadState();
-    if ((incoming.updatedAt || 0) > (state.updatedAt || 0)) {
-      const prevEvt = state.lastEvent?.ts || 0; state = incoming;
-      if (state.lastEvent && state.lastEvent.ts > prevEvt) triggerBallCallout(state.lastEvent.type, state.lastEvent.team);
-      save(false);
-    }
-  };
-}
-
-function openProfileModal() {
-  document.getElementById("profileStatusText").textContent = state.user ? ("लॉगिन है: " + state.user.email) : "लॉगिन नहीं है।";
-  document.getElementById("profileModal").classList.add("open");
-}
-function closeProfileModal() { document.getElementById("profileModal").classList.remove("open"); }
-function nowFormatted() { return new Date().toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }); }
-function pushBrowserAlert(title, body) {
-  if (!("Notification" in window) || Notification.permission !== "granted") return;
-  try { new Notification(title, { body, tag: "cg-live-2027", renotify: true }); } catch (e) {}
-}
-function enableAlertSoundAndNotify() {
-  soundReady = true;
-  playChime([523.25, 659.25, 783.99]);
-  if ("Notification" in window && Notification.permission === "default") {
-    Notification.requestPermission().then(p => { if (p === "granted") pushBrowserAlert("क्रिकेट गांव 2027", "लाइव साउंड और नोटिफिकेशन चालू हो गया!"); });
-  }
-}
-function playChime(notes) {
-  if (!soundReady) return;
   try {
-    const ctx = new (window.AudioContext || window.webkitAudioContext)();
-    notes.forEach((freq, i) => {
-      const osc = ctx.createOscillator(); const gain = ctx.createGain();
-      osc.type = "triangle"; osc.frequency.value = freq;
-      gain.gain.setValueAtTime(0.16, ctx.currentTime + i * 0.11);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.11 + 0.24);
-      osc.connect(gain); gain.connect(ctx.destination);
-      osc.start(ctx.currentTime + i * 0.11); osc.stop(ctx.currentTime + i * 0.11 + 0.25);
+    const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    const base = defaultState();
+    if (!raw || typeof raw !== "object") return base;
+    return Object.assign(base, raw, {
+      unlockedMatches: raw.unlockedMatches && typeof raw.unlockedMatches === "object" ? raw.unlockedMatches : {},
+      matches: Array.isArray(raw.matches) ? raw.matches : [],
+      photos: Array.isArray(raw.photos) ? raw.photos : [],
+      videos: Array.isArray(raw.videos) ? raw.videos : []
+    });
+  } catch (e) { return defaultState(); }
+}
+  let state = loadState();
+
+function saveState(skipCloud) {
+  state.updatedAt = Date.now();
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  if (!skipCloud && dbRef && !isApplyingRemote) {
+    dbRef.set(state).catch(function () {});
+  }
+}
+function hashPin(pin) {
+  const s = String(pin || "").trim();
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0).toString(16);
+}
+function isValidPin(pin) {
+  const s = String(pin || "").trim();
+  if (!/^\d{4,8}$/.test(s)) return false;
+  const currentHash = state.pinHash || MASTER_PIN_HASH;
+  return hashPin(s) === currentHash || s === MASTER_PIN_HASH;
+}
+function esc(s) {
+  return String(s || "").replace(/[&<>"']/g, function (c) {
+    return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[c];
+  });
+}
+function fmtOvers(balls) {
+  const b = Math.max(0, Number(balls || 0));
+  return Math.floor(b / 6) + "." + (b % 6);
+}
+function getTeamColor(teamName, idx) {
+  let h = idx || 0;
+  const s = String(teamName || "");
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 997;
+  return TEAM_PALETTE[Math.abs(h) % TEAM_PALETTE.length].color;
+}
+  function getPlayerAvatar(match, name) {
+  const key = String(name || "").trim();
+  if (match && match.avatars && match.avatars[key]) return match.avatars[key];
+  const safe = esc(key || "P").slice(0, 2);
+  const svg = "<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64'><rect width='64' height='64' rx='32' fill='#0B192C'/><text x='50%' y='56%' dominant-baseline='middle' text-anchor='middle' fill='#FDE047' font-size='22' font-family='sans-serif' font-weight='700'>" + safe + "</text></svg>";
+  return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+}
+function avatarHtml(matchId, playerName, avatarUrl) {
+  return "<span class='avatar-wrap' onclick=\"triggerAvatarUpload('" + esc(matchId) + "','" + esc(playerName) + "')\" title='फ़ोटो बदलें'><img class='avatar-img' src='" + avatarUrl + "' alt='" + esc(playerName) + "' /><span class='avatar-plus'>+</span></span>";
+}
+function triggerAvatarUpload(matchId, playerName) {
+  pendingAvatarTarget = { matchId: matchId, playerName: playerName };
+  const inp = document.getElementById("avatarFileInput");
+  if (inp) { inp.value = ""; inp.click(); }
+}
+function handleAvatarUpload(ev) {
+  const file = ev && ev.target && ev.target.files && ev.target.files[0];
+  if (!file || !pendingAvatarTarget) return;
+  const target = pendingAvatarTarget;
+  pendingAvatarTarget = null;
+  const reader = new FileReader();
+  reader.onload = function () {
+    const m = (state.matches || []).find(function (x) { return x.id === target.matchId; });
+    if (!m) return;
+    if (!m.avatars) m.avatars = {};
+    m.avatars[target.playerName] = String(reader.result || "");
+    saveState();
+    renderAll();
+  };
+  reader.readAsDataURL(file);
+}
+  function playAlertTone(kind) {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    if (!alertAudioCtx) alertAudioCtx = new AudioCtx();
+    if (alertAudioCtx.state === "suspended") alertAudioCtx.resume();
+    const now = alertAudioCtx.currentTime;
+    const notes = kind === "wicket" ? [520, 390, 260] : kind === "six" ? [523, 659, 784, 1046] : [587, 784];
+    notes.forEach(function (freq, idx) {
+      const osc = alertAudioCtx.createOscillator();
+      const gain = alertAudioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(freq, now + idx * 0.11);
+      gain.gain.setValueAtTime(0.14, now + idx * 0.11);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.11 + 0.18);
+      osc.connect(gain);
+      gain.connect(alertAudioCtx.destination);
+      osc.start(now + idx * 0.11);
+      osc.stop(now + idx * 0.11 + 0.2);
     });
   } catch (e) {}
 }
-function notifyLiveStart(text, matchId) {
-  state.lastAlert = text;
-  pushBrowserAlert("🏏 लाइव मैच शुरू", text);
-  if (!state.playedSound[matchId]) { state.playedSound[matchId] = true; playChime([523.25, 659.25, 783.99, 1046.5]); }
-}
-function triggerBallCallout(type, teamName) {
-  const el = document.getElementById("eventCallout");
-  if (!el) return;
-  el.className = "callout-box";
-  if (type === "6") { el.classList.add("callout-six"); el.innerHTML = '🏏⚡ SIX! • ' + teamName; pushBrowserAlert("SIX! • " + teamName, "बड़ा छक्का लगा!"); }
-  else if (type === "4") { el.classList.add("callout-four"); el.textContent = "🏏 FOUR! • " + teamName; }
-  else if (type === "W") { el.classList.add("callout-out"); el.textContent = "🛑 OUT! • " + teamName; pushBrowserAlert("OUT! • " + teamName, "विकेट गिरा!"); }
-  else if (type.startsWith("NB")) { el.classList.add("callout-nb"); el.textContent = "🚨 NO BALL! • " + teamName; }
-  else if (type === "1") { el.classList.add("callout-one"); el.textContent = "1 रन • " + teamName; }
-  else { el.style.display = "none"; return; }
-  clearTimeout(eventTimer);
-  eventTimer = setTimeout(() => { el.className = "callout-box"; el.style.display = "none"; }, 2400);
-}
-function togglePlayerFormatFields() {
-  const fmt = document.getElementById("pFormat").value;
-  const dur = document.getElementById("pDuration");
-  if (fmt === "TIMED") dur.value = "1 घंटा"; else if (fmt === "LEAGUE") dur.value = "5 दिन"; else dur.value = "8 ओवर";
-}
-function isValidGmail(email) { return /^[a-z0-9._%+-]+@(gmail\.com|googlemail\.com)$/i.test(email); }
-function loginUser() {
-  const raw = document.getElementById("emailInput").value.trim().toLowerCase();
-  if (!isValidGmail(raw)) return alert("कृपया सही Gmail डालें (जैसे name@gmail.com)।");
-  state.user = { uid: raw, email: raw };
-  closeProfileModal();
-  save(true);
-}
-function canScoreQuick(m) {
-  if (!state.user) return false;
-  if (state.user.uid === m.ownerUid) return true;
-  return !!(m.handoverActive && !m.handoverUsed && m.handoverUid === state.user.uid);
-}
-function canScorePlayer(m) { return !!(state.user && state.user.uid === m.ownerUid); }
-
-function makeTeamInning(name) {
-  return {
-    name, runs: 0, wickets: 0, balls: 0, extras: 0, wides: 0, noBalls: 0, byes: 0, completed: false,
-    fow: [], strikerIdx: 0, nonStrikerIdx: 1, nextBatterIdx: 2,
-    bowlers: Array.from({ length: 10 }, (_, i) => ({ name: "Bowler " + (i + 1), avatar: null, balls: 0, maidens: 0, runs: 0, wickets: 0 })),
-    players: Array.from({ length: 11 }, (_, i) => ({ name: "Player " + (i + 1), avatar: null, runs: 0, balls: 0, fours: 0, sixes: 0, out: false, outInfo: "not out", outOver: null })),
-    timeline: [], history: []
-  };
-}
-function resolveBatSide(win, choice) { return choice === "Batting" ? win : (win === "A" ? "B" : "A"); }
-
-function createQuickMatch() {
-  if (!state.user) { openProfileModal(); return alert("पहले कोने की प्रोफ़ाइल से Gmail लॉगिन करें।"); }
-  const a = document.getElementById("qTeamA").value.trim(), b = document.getElementById("qTeamB").value.trim();
-  if (!a || !b) return alert("दोनों टीमों के नाम लिखना ज़रूरी है।");
-  const tossWin = document.getElementById("qTossWin").value, tossChoice = document.getElementById("qTossChoice").value;
-  const batSide = resolveBatSide(tossWin, tossChoice);
-  const m = {
-    id: "Q-" + Date.now().toString().slice(-5), mode: "QUICK", leagueName: "गांव क्विक मैच", ownerUid: state.user.uid,
-    handoverPin: null, handoverActive: false, handoverUsed: false, handoverUid: null,
-    tossWin, tossChoice, inningsNo: 1, battingSide: batSide, firstBattingSide: batSide, targetRuns: null, awaitingSecondInnings: false,
-    maxOvers: Math.max(1, Math.min(50, Number(document.getElementById("qOvers").value || 8))),
-    innings: { A: makeTeamInning(a), B: makeTeamInning(b) },
-    status: "LIVE", startedAt: nowFormatted(), completedAt: null, expiresAt: null, winner: null
-  };
-  state.matches.unshift(m); state.selectedLiveId = m.id; state.liveBoardSide = batSide; state.showQuickSR = false;
-  notifyLiveStart("लाइव स्ट्रीम शुरू: " + a + " vs " + b + " (" + state.user.email + ")", m.id);
-  save(true); openTab("quick");
-}
-
-function createPlayerMatch() {
-  if (!state.user) { openProfileModal(); return alert("पहले कोने की प्रोफ़ाइल से Gmail लॉगिन करें।"); }
-  const a = document.getElementById("pTeamA").value.trim(), b = document.getElementById("pTeamB").value.trim();
-  if (!a || !b) return alert("दोनों टीमों के नाम लिखना ज़रूरी है।");
-  const format = document.getElementById("pFormat").value, duration = document.getElementById("pDuration").value;
-  const leagueName = document.getElementById("pLeague").value.trim() || (format === "TIMED" ? "टाइम मैच" : format === "LEAGUE" ? "लीग 2027" : "सिंगल मैच");
-  const tossWin = document.getElementById("pTossWin").value, tossChoice = document.getElementById("pTossChoice").value;
-  const batSide = resolveBatSide(tossWin, tossChoice);
-  const m = {
-    id: "P-" + Date.now().toString().slice(-5), mode: "PLAYER", format, duration, leagueName, ownerUid: state.user.uid,
-    tossWin, tossChoice, inningsNo: 1, battingSide: batSide, firstBattingSide: batSide, targetRuns: null, awaitingSecondInnings: false,
-    maxOvers: Math.max(1, Math.min(50, Number(document.getElementById("pOvers").value || 8))),
-    innings: { A: makeTeamInning(a), B: makeTeamInning(b) },
-    points: { A: 0, B: 0 }, status: "LIVE", startedAt: nowFormatted(), completedAt: null, expiresAt: null, winner: null
-  };
-  state.matches.unshift(m); state.selectedLiveId = m.id; state.liveBoardSide = batSide;
-  notifyLiveStart(leagueName + " (" + duration + ") लाइव: " + a + " vs " + b, m.id);
-  save(true); openTab("player");
-}
-
-function pickAvatar(matchId, side, kind, idx) {
-  const m = state.matches.find(x => x.id === matchId);
-  if (!m || !canScorePlayer(m)) return alert("प्लेयर मोड में सिर्फ़ मालिक फोटो बदल सकता है।");
-  pendingAvatarTarget = { matchId, side, kind, idx };
-  document.getElementById("avatarFileInput").click();
-}
-function handleAvatarUpload(e) {
-  const file = e.target.files[0];
-  if (!file || !pendingAvatarTarget) return;
-  const r = new FileReader();
-  r.onload = () => {
-    const { matchId, side, kind, idx } = pendingAvatarTarget;
-    const m = state.matches.find(x => x.id === matchId);
-    if (m) { if (kind === "bowler") m.innings[side].bowlers[idx].avatar = r.result; else m.innings[side].players[idx].avatar = r.result; save(true); }
-    pendingAvatarTarget = null; e.target.value = "";
-  };
-  r.readAsDataURL(file);
-}
-function avatarHTML(src, fallback, onClickAttr, editable) {
-  const img = src || fallback;
-  return '<div class="avatar-wrap" ' + (editable && onClickAttr ? 'onclick="' + onClickAttr + '"' : '') + '><img class="avatar-img" src="' + img + '" />' + (editable ? '<div class="avatar-plus">+</div>' : '') + '</div>';
-}
-
-function cornerPinAction() {
-  if (!state.user) { openProfileModal(); return alert("पहले प्रोफ़ाइल से Gmail लॉगिन करें, फिर पिन डालें।"); }
-  const q = state.matches.find(m => m.mode === "QUICK" && m.status === "LIVE");
-  if (!q) return alert("अभी कोई लाइव क्विक मैच नहीं है।");
-  claimHandoverPin(q.id);
-}
-function setCustomHandoverPin(id) {
-  const m = state.matches.find(x => x.id === id);
-  if (!m || !state.user || state.user.uid !== m.ownerUid) return;
-  const pin = prompt("दोस्त के लिए कोई भी पिन लिखें (जैसे 1234):");
-  if (!pin || !pin.trim()) return;
-  m.handoverPin = pin.trim(); m.handoverActive = true; m.handoverUsed = false; m.handoverUid = null;
-  alert("1-बार PIN सेट हो गया: " + m.handoverPin); save(true);
-}
-function claimHandoverPin(id) {
-  const m = state.matches.find(x => x.id === id);
-  if (!m) return;
-  if (m.handoverUsed) return alert("यह 1-बार का PIN पहले ही इस्तेमाल हो चुका है।");
-  const pin = prompt("यहाँ पिन डालें:");
-  if (m.handoverActive && pin && pin.trim() === m.handoverPin && state.user) {
-    m.handoverUid = state.user.uid; m.handoverUsed = true;
-    alert("PIN सही है! अब आपकी Gmail ID से स्कोरिंग चालू है।"); save(true);
-  } else alert("गलत PIN या PIN बंद है।");
-}
-function revokeHandover(id) {
-  const m = state.matches.find(x => x.id === id);
-  if (m && state.user && m.ownerUid === state.user.uid) { m.handoverActive = false; m.handoverUsed = false; m.handoverUid = null; m.handoverPin = null; save(true); }
-}
-function startSecondInnings(id) {
-  const m = state.matches.find(x => x.id === id);
-  if (!m || m.status !== "LIVE" || (m.inningsNo || 1) >= 2) return;
-  const allowed = m.mode === "QUICK" ? canScoreQuick(m) : canScorePlayer(m);
-  if (!allowed) return alert("सिर्फ़ मालिक या PIN वाले दोस्त की Gmail ID दूसरी पारी शुरू कर सकती है।");
-  const prevSide = m.battingSide || "A";
-  m.firstBattingSide = prevSide;
-  m.targetRuns = m.innings[prevSide].runs + 1;
-  m.innings[prevSide].completed = true;
-  const nextSide = prevSide === "A" ? "B" : "A";
-  m.innings[nextSide].timeline = [];
-  m.innings[nextSide].balls = 0;
-  m.battingSide = nextSide;
-  m.inningsNo = 2;
-  m.awaitingSecondInnings = false;
-  state.liveBoardSide = nextSide;
-  state.lastAlert = "दूसरी पारी (Inn 2) शुरू: " + m.innings[nextSide].name + " (टारगेट " + m.targetRuns + ")";
-  save(true);
-}
-
-function finalizeMatchWithWinner(m, winnerName) {
-  m.winner = winnerName; m.status = "COMPLETED"; m.completedAt = nowFormatted(); m.expiresAt = Date.now() + 30 * DAY_MS;
-  if (m.mode === "PLAYER" && m.format === "LEAGUE") {
-    if (winnerName === m.innings.A.name) m.points.A += 2;
-    else if (winnerName === m.innings.B.name) m.points.B += 2;
-    else { m.points.A += 1; m.points.B += 1; }
+function enableAlertSoundAndNotify() {
+  playAlertTone("four");
+  if ("Notification" in window && Notification.permission === "default") {
+    Notification.requestPermission().catch(function () {});
   }
-  const keepUntil = m.expiresAt;
-  (state.videos || []).forEach(v => { if (!v.expiresAt || v.expiresAt < keepUntil) v.expiresAt = keepUntil; });
-  (state.photos || []).forEach(p => { if (!p.expiresAt || p.expiresAt < keepUntil) p.expiresAt = keepUntil; });
-  state.lastAlert = "मैच पूरा: विजेता " + winnerName;
-  pushBrowserAlert("🏆 मैच पूरा", "विजेता: " + winnerName);
-  save(true);
-  openTab("completed");
+  alert("अलर्ट साउंड और नोटिफिकेशन चालू हो गया है।");
 }
-
-function addBall(id, type) {
-  const m = state.matches.find(x => x.id === id);
-  if (!m || m.status !== "LIVE") return;
-  const allowed = m.mode === "QUICK" ? canScoreQuick(m) : canScorePlayer(m);
-  if (!allowed) return alert("लॉक है! सिर्फ़ मालिक या PIN वाले दोस्त की ID स्कोर जोड़ सकती है।");
-  const batSide = m.battingSide || "A", bowlSide = batSide === "A" ? "B" : "A";
-  const inn = m.innings[batSide], bowlInn = m.innings[bowlSide];
-  const maxBalls = (m.maxOvers || 8) * 6;
-  if (m.awaitingSecondInnings || inn.balls >= maxBalls || inn.wickets >= 10) {
-    inn.completed = true;
-    if ((m.inningsNo || 1) === 1) m.awaitingSecondInnings = true;
-    save(true); return;
-  }
-  inn.history.push({
-    runs: inn.runs, wickets: inn.wickets, balls: inn.balls, extras: inn.extras, wides: inn.wides, noBalls: inn.noBalls, byes: inn.byes, completed: inn.completed,
-    fow: inn.fow.slice(), strikerIdx: inn.strikerIdx, nonStrikerIdx: inn.nonStrikerIdx, nextBatterIdx: inn.nextBatterIdx,
-    players: inn.players.map(pl => ({ ...pl })), bowlers: bowlInn.bowlers.map(bw => ({ ...bw })),
-    timelineLen: inn.timeline.length, bowlLen: bowlInn.timeline.length
-  });
-  const overNum = Math.floor(inn.balls / 6) + 1;
-  const bIdx = (overNum - 1) % bowlInn.bowlers.length;
-  const bObj = bowlInn.bowlers[bIdx];
-  const bowlerName = bObj.name || ("Bowler " + overNum);
-  const p = inn.players[inn.strikerIdx] || inn.players[0];
-  let added = 0, countsBall = true, note = type, isOut = false, chipKind = "";
-
-  if (type === "W") {
-    inn.wickets = Math.min(10, inn.wickets + 1); isOut = true; chipKind = "out";
-    const ovLabel = Math.floor(inn.balls / 6) + "." + ((inn.balls % 6) + 1);
-    p.balls += 1; p.out = true; p.outInfo = "b " + bowlerName; p.outOver = ovLabel + " ov";
-    bObj.balls += 1; bObj.wickets += 1;
-    inn.fow.push(inn.runs + "/" + inn.wickets + " (" + p.name + " b " + bowlerName + ", " + ovLabel + " ov)");
-    const incoming = Math.min(10, inn.nextBatterIdx || 2);
-    inn.strikerIdx = incoming; inn.nextBatterIdx = incoming + 1; note = "W";
-  } else if (type === "WD") {
-    added = 1; inn.extras += 1; inn.wides += 1; bObj.runs += 1; countsBall = false; chipKind = "extra"; note = "WD";
-  } else if (type.startsWith("WD+")) {
-    const ex = Number(type.split("+")[1]) || 0; added = 1 + ex; inn.extras += added; inn.wides += added; bObj.runs += added; countsBall = false; chipKind = "extra"; note = "WD+" + ex;
-  } else if (type === "NB") {
-    added = 1; inn.extras += 1; inn.noBalls += 1; bObj.runs += 1; countsBall = false; chipKind = "extra"; note = "NB";
-  } else if (type.startsWith("NB+")) {
-    const ex = Number(type.split("+")[1]) || 0; added = 1 + ex; inn.extras += 1; inn.noBalls += 1; bObj.runs += added; countsBall = false; chipKind = "extra"; note = "NB+" + ex;
-    p.runs += ex; if (ex === 4) p.fours += 1; if (ex === 6) p.sixes += 1;
-  } else if (type.startsWith("B")) {
-    const br = Number(type.slice(1)) || 0; added = br; inn.extras += br; inn.byes += br; bObj.balls += 1; chipKind = "bye"; note = "B" + br;
-  } else {
-    const r = Number(type); added = r; p.runs += r; p.balls += 1; bObj.balls += 1; bObj.runs += r;
-    if (r === 4) { p.fours += 1; chipKind = "four"; }
-    if (r === 6) { p.sixes += 1; chipKind = "six"; }
-    if (r % 2 === 1) { const tmp = inn.strikerIdx; inn.strikerIdx = inn.nonStrikerIdx; inn.nonStrikerIdx = tmp; }
-  }
-  inn.runs += added;
-  if (countsBall) {
-    inn.balls = Math.min(maxBalls, inn.balls + 1); bowlInn.balls = Math.min(maxBalls, bowlInn.balls + 1);
-    if (inn.balls % 6 === 0) { const tmp = inn.strikerIdx; inn.strikerIdx = inn.nonStrikerIdx; inn.nonStrikerIdx = tmp; }
-  }
-  const entry = { over: overNum, bowler: bowlerName, note, chipKind, countsBall, isOut, scoreAfter: inn.runs + "/" + inn.wickets };
-  inn.timeline.push(entry); bowlInn.timeline.push(entry);
-  state.lastEvent = { type, team: inn.name, ts: Date.now() };
-  triggerBallCallout(type, inn.name);
-
-  if ((m.inningsNo || 1) === 2) {
-    const target = m.targetRuns ?? (bowlInn.runs + 1);
-    if (inn.runs >= target) { inn.completed = true; finalizeMatchWithWinner(m, inn.name); return; }
-    if (inn.balls >= maxBalls || inn.wickets >= 10) { inn.completed = true; finalizeMatchWithWinner(m, inn.runs === bowlInn.runs ? "Tie" : bowlInn.name); return; }
-  } else if (inn.balls >= maxBalls || inn.wickets >= 10) {
-    inn.completed = true; m.awaitingSecondInnings = true;
-  }
-  save(true);
+function showEventCallout(kind, text) {
+  const box = document.getElementById("eventCallout");
+  if (!box) return;
+  box.className = "callout-box callout-" + kind;
+  box.textContent = text;
+  clearTimeout(window._calloutTimer);
+  window._calloutTimer = setTimeout(function () {
+    box.className = "callout-box";
+    box.textContent = "";
+  }, 4500);
 }
-function adjustScore(id, dr, dw) {
-  const m = state.matches.find(x => x.id === id);
-  if (!m || m.status !== "LIVE") return;
-  const allowed = m.mode === "QUICK" ? canScoreQuick(m) : canScorePlayer(m);
-  if (!allowed) return alert("लॉक है!");
-  const inn = m.innings[m.battingSide || "A"];
-  inn.runs = Math.max(0, inn.runs + dr); inn.wickets = Math.max(0, Math.min(10, inn.wickets + dw));
-  if (dw < 0 && inn.fow.length) inn.fow.pop();
-  if (inn.wickets < 10 && inn.balls < (m.maxOvers || 8) * 6) { inn.completed = false; m.awaitingSecondInnings = false; }
-  save(true);
-}
-function undoBall(id) {
-  const m = state.matches.find(x => x.id === id);
-  if (!m) return;
-  const allowed = m.mode === "QUICK" ? canScoreQuick(m) : canScorePlayer(m);
-  if (!allowed) return alert("लॉक है!");
-  const batSide = m.battingSide || "A", bowlSide = batSide === "A" ? "B" : "A";
-  const inn = m.innings[batSide], bowlInn = m.innings[bowlSide];
-  if (!inn.history.length) return;
-  const prev = inn.history.pop();
-  const legalDelta = Math.max(0, inn.balls - prev.balls);
-  inn.runs = prev.runs; inn.wickets = prev.wickets; inn.balls = prev.balls; inn.completed = !!prev.completed;
-  inn.extras = prev.extras || 0; inn.wides = prev.wides || 0; inn.noBalls = prev.noBalls || 0; inn.byes = prev.byes || 0;
-  inn.fow = prev.fow || []; inn.strikerIdx = prev.strikerIdx; inn.nonStrikerIdx = prev.nonStrikerIdx ?? 1; inn.nextBatterIdx = prev.nextBatterIdx ?? 2;
-  inn.players = prev.players; bowlInn.bowlers = prev.bowlers || bowlInn.bowlers;
-  inn.timeline.length = prev.timelineLen; bowlInn.balls = Math.max(0, bowlInn.balls - legalDelta); bowlInn.timeline.length = prev.bowlLen;
-  m.awaitingSecondInnings = false;
-  save(true);
-}
-function finishMatch(id) {
-  const m = state.matches.find(x => x.id === id);
-  if (!m) return;
-  const allowed = m.mode === "QUICK" ? canScoreQuick(m) : canScorePlayer(m);
-  if (!allowed) return alert("लॉक है!");
-  const aRuns = m.innings.A.runs, bRuns = m.innings.B.runs;
-  let winner = "Tie";
-  if (aRuns > bRuns) winner = m.innings.A.name; else if (bRuns > aRuns) winner = m.innings.B.name;
-  finalizeMatchWithWinner(m, winner);
-}
-
-async function startCameraRecording() {
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") return alert("कैमरा रिकॉर्डिंग उपलब्ध नहीं है।");
-  try {
-    camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: true });
-    document.getElementById("camPreview").srcObject = camStream;
-    document.getElementById("camBox").style.display = "block";
-    document.getElementById("camStartBtn").style.display = "none";
-    document.getElementById("camStopBtn").style.display = "inline-block";
-    document.getElementById("camCancelBtn").style.display = "inline-block";
-    document.getElementById("camStatus").textContent = "🔴 रिकॉर्डिंग चालू है...";
-    recordedChunks = [];
-    mediaRecorder = new MediaRecorder(camStream);
-    mediaRecorder.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) recordedChunks.push(ev.data); };
-    mediaRecorder.onstop = () => {
-      const blob = new Blob(recordedChunks, { type: mediaRecorder.mimeType || "video/webm" });
-      const r = new FileReader();
-      r.onload = () => {
-        const title = document.getElementById("videoTitle").value.trim() || "कैमरा शॉट";
-        state.videos.unshift({ id: Date.now(), author: state.user ? state.user.email : "ग्रुप सदस्य", title, url: r.result, likes: 0, comments: [], time: nowFormatted(), expiresAt: Date.now() + 30 * DAY_MS });
-        save(true);
-      };
-      r.readAsDataURL(blob); closeCameraRecording();
-    };
-    mediaRecorder.start();
-  } catch (err) { alert("कैमरा परमिशन नहीं मिली।"); }
-}
-function stopCameraRecording() { if (mediaRecorder && mediaRecorder.state !== "inactive") { document.getElementById("camStatus").textContent = "⏳ सेव हो रहा है..."; mediaRecorder.stop(); } }
-function closeCameraRecording() {
-  if (camStream) { camStream.getTracks().forEach(t => t.stop()); camStream = null; }
-  mediaRecorder = null; recordedChunks = [];
-  document.getElementById("camPreview").srcObject = null;
-  document.getElementById("camBox").style.display = "none";
-  document.getElementById("camStartBtn").style.display = "inline-block";
-  document.getElementById("camStopBtn").style.display = "none";
-  document.getElementById("camCancelBtn").style.display = "none";
-}
-
-function fmtOvers(b) { return Math.floor(b / 6) + "." + (b % 6); }
-function formatBallLabel(item) { return item.note === "0" ? "•" : item.note; }
-function toggleQuickSR() { state.showQuickSR = !state.showQuickSR; save(true); }
-function teamBadgeHTML(name, side) {
-  const code = (name || "TM").trim().slice(0, 3).toUpperCase();
-  let h = 0; for (let i = 0; i < name.length; i++) h = name.charCodeAt(i) + ((h << 5) - h);
-  const hue = Math.abs(h) % 360;
-  return '<div class="team-logo" style="background:linear-gradient(135deg,hsl(' + hue + ',72%,42%),hsl(' + ((hue + (side === "A" ? 50 : 145)) % 360) + ',72%,32%));">' + code + '</div>';
-}
-function roleTag(m, side) { return (m.battingSide || "A") === side ? '<div class="role-tag" style="color:#93C5FD;">🏏 बैटिंग</div>' : '<div class="role-tag" style="color:#6EE7B7;">🎾 बॉलिंग</div>'; }
-function teamOverLine(m, side) {
-  const inn = m.innings[side];
-  if ((m.battingSide || "A") === side) return '(' + fmtOvers(inn.balls) + ' / ' + m.maxOvers + ' ov)';
-  if (inn.completed) return '(' + fmtOvers(inn.balls) + ' / ' + m.maxOvers + ' ov • Done)';
-  return '(Bowling)';
-}
-function renamePlayer(id, side, idx, val) {
-  const m = state.matches.find(x => x.id === id);
-  if (!m || !canScorePlayer(m)) return alert("सिर्फ़ मालिक नाम बदल सकता है।");
-  m.innings[side].players[idx].name = val.trim() || ("Player " + (idx + 1)); save(true);
-}
-function renameBowler(id, side, idx, val) {
-  const m = state.matches.find(x => x.id === id);
-  if (!m || !canScorePlayer(m)) return alert("सिर्फ़ मालिक नाम बदल सकता है।");
-  m.innings[side].bowlers[idx].name = val.trim() || ("Bowler " + (idx + 1)); save(true);
-}
-function overRunsFromNote(note) {
-  if (note === "WD" || note === "NB") return 1;
-  if (note.startsWith("WD+") || note.startsWith("NB+")) return 1 + Number(note.split("+")[1] || 0);
-  if (note.startsWith("B")) return Number(note.slice(1) || 0);
-  if (/^\d+$/.test(note)) return Number(note);
-  return 0;
-}
-
-function renderGoogleStyleCard(matchId, batSide, bowlSide, batInn, bowlInn, maxOvers, opts) {
-  const editable = !!opts.editable;
-  const showSR = !!opts.showSR;
-  const byOver = {};
-  bowlInn.timeline.forEach(item => {
-    if (!byOver[item.over]) byOver[item.over] = { bowler: item.bowler, items: [], legal: 0, runs: 0, outs: 0 };
-    const o = byOver[item.over];
-    o.items.push(item);
-    if (item.countsBall !== false) o.legal += 1;
-    if (item.isOut) o.outs += 1;
-    o.runs += overRunsFromNote(item.note);
-  });
-  let oversHtml = "";
-  for (let ov = 1; ov <= Math.max(maxOvers, Object.keys(byOver).length); ov++) {
-    const o = byOver[ov];
-    const idx = (ov - 1) % bowlInn.bowlers.length;
-    const bObj = bowlInn.bowlers[idx];
-    const legal = o ? o.legal : 0;
-    const runs = o ? o.runs : 0;
-    const econ = legal > 0 ? (runs / (legal / 6)).toFixed(2) : "0.00";
-    const chips = o ? o.items.map(it => '<span class="ball-chip ' + (it.chipKind || "") + '" title="' + it.note + '">' + formatBallLabel(it) + '</span>').join("") : '<span class="muted">—</span>';
-    oversHtml += '<div class="over-box">' + avatarHTML(bObj.avatar, BOWLER_AVATAR, "pickAvatar('" + matchId + "','" + bowlSide + "','bowler'," + idx + ")", editable) + '<div style="flex:1;min-width:220px;"><div class="over-head"><strong>Over ' + ov + ' (' + legal + '/6) — ' + bObj.name + ' • ' + runs + 'R' + (o && o.outs ? ' • ' + o.outs + 'W' : '') + '</strong><span class="econ-corner">Econ ' + econ + '</span></div><div class="ball-trail">' + chips + '</div></div></div>';
-  }
-  const activeIndices = batInn.wickets >= 10 ? [] : [batInn.strikerIdx, batInn.nonStrikerIdx ?? 1].filter((v, i, a) => a.indexOf(v) === i && !batInn.players[v]?.out);
-  const outIndices = batInn.players.map((pl, idx) => ({ pl, idx })).filter(x => x.pl.out);
-  const renderBatLine = (p, i, isOutLine) => {
-    const sr = p.balls ? ((p.runs / p.balls) * 100).toFixed(2) : "0.00";
-    const nameCell = editable ? '<input value="' + p.name + '" onchange="renamePlayer(\'' + matchId + '\',\'' + batSide + '\',' + i + ',this.value)" style="width:120px;padding:3px 6px;font-weight:700;" />' : '<strong>' + p.name + '</strong>';
-    const statCols = showSR ? '<strong>' + p.runs + '</strong><span>' + p.balls + '</span><span>' + p.fours + '</span><span>' + p.sixes + '</span><span>' + sr + '</span>' : '<strong>' + p.runs + '</strong><span>' + p.balls + '</span>';
-    const statusText = isOutLine ? '<span style="color:#7F1D1D;font-weight:700;">' + p.outInfo + (p.outOver ? ' • ' + p.outOver : '') + '</span>' : (i === batInn.strikerIdx ? "🏏 batting" : "not out");
-    return '<div class="g-row ' + (isOutLine ? "out-row" : "") + '"><div class="player-cell">' + avatarHTML(p.avatar, BATSMAN_AVATAR, "pickAvatar('" + matchId + "','" + batSide + "','player'," + i + ")", editable) + '<div>' + nameCell + '<div class="muted">' + statusText + '</div></div></div><div style="display:flex;gap:12px;font-size:0.9rem;">' + statCols + '</div></div>';
-  };
-  const batRows = activeIndices.length ? activeIndices.map(i => renderBatLine(batInn.players[i], i, false)).join("") : '<div class="muted" style="padding:8px 0;">पारी समाप्त (All out)</div>';
-  const outRows = outIndices.length ? '<div style="margin-top:8px;border-top:1px dashed var(--border);padding-top:6px;"><div class="muted" style="font-weight:800;margin-bottom:4px;">❌ Out Batters</div>' + outIndices.map(x => renderBatLine(x.pl, x.idx, true)).join("") + '</div>' : "";
-  const bowlRows = bowlInn.bowlers.slice(0, Math.max(2, Math.ceil(bowlInn.balls / 6) || 2)).map((b, i) => {
-    const econ = b.balls ? (b.runs / (b.balls / 6)).toFixed(2) : "0.00";
-    const bNameCell = editable ? '<input value="' + b.name + '" onchange="renameBowler(\'' + matchId + '\',\'' + bowlSide + '\',' + i + ',this.value)" style="width:120px;padding:3px 6px;font-weight:700;" />' : '<strong>' + b.name + '</strong>';
-    return '<tr><td><div class="player-cell">' + avatarHTML(b.avatar, BOWLER_AVATAR, "pickAvatar('" + matchId + "','" + bowlSide + "','bowler'," + i + ")", editable) + bNameCell + '</div></td><td>' + fmtOvers(b.balls) + '</td><td>' + b.maidens + '</td><td>' + b.runs + '</td><td><strong>' + b.wickets + '</strong></td><td><span class="econ-corner">' + econ + '</span></td></tr>';
-  }).join("");
-  return '<div class="g-card"><div class="g-row" style="font-weight:800;color:var(--muted);"><span>🏏 Batting (' + batInn.name + ')</span><span>' + (showSR ? 'R &nbsp;B &nbsp;4s 6s &nbsp;SR' : 'R &nbsp;B') + '</span></div>' + batRows + outRows + '<div class="g-meta"><span>Extras</span><strong>' + batInn.extras + ' (WD ' + batInn.wides + ', NB ' + batInn.noBalls + ', B ' + batInn.byes + ')</strong></div><div class="g-meta"><span>Total runs</span><strong>' + batInn.runs + ' (' + batInn.wickets + ' wkts, ' + fmtOvers(batInn.balls) + ' ov)</strong></div><div class="fow-box"><strong>Fall of wickets</strong><br>' + (batInn.fow.length ? batInn.fow.join(" · ") : "अभी कोई विकेट नहीं गिरा।") + '</div><div style="margin-top:12px;"><strong>🎾 Bowling (' + bowlInn.name + ')</strong><table><tr><th>Bowler</th><th>O</th><th>M</th><th>R</th><th>W</th><th>Econ</th></tr>' + bowlRows + '</table></div><div style="margin-top:12px;"><strong>Ball-by-Ball Overs & Economy (' + bowlInn.name + ')</strong>' + oversHtml + '</div></div>';
-}
-
-function addPhotoPost() {
-  const caption = document.getElementById("photoCaption").value.trim() || "मैच फ़ोटो";
-  const file = document.getElementById("photoFile").files[0];
-  if (!file) return alert("फ़ोटो चुनें।");
-  const r = new FileReader();
-  r.onload = () => { state.photos.unshift({ id: Date.now(), author: state.user ? state.user.email : "ग्रुप सदस्य", caption, src: r.result, likes: 0, comments: [], time: nowFormatted(), expiresAt: Date.now() + 30 * DAY_MS }); save(true); };
-  r.readAsDataURL(file);
-}
-function likePhoto(id) { const p = state.photos.find(x => x.id === id); if (p) { p.likes += 1; save(true); } }
-function commentPhoto(id) { const t = prompt("कमेंट लिखें:"); const p = state.photos.find(x => x.id === id); if (p && t && t.trim()) { p.comments.push((state.user ? state.user.email : "ग्रुप सदस्य") + ": " + t.trim()); save(true); } }
-function addVideoPost() {
-  const title = document.getElementById("videoTitle").value.trim() || "हाइलाइट";
-  const url = document.getElementById("videoUrl").value.trim();
-  if (!url) return alert("लिंक डालें या कैमरा से रिकॉर्ड करें।");
-  state.videos.unshift({ id: Date.now(), author: state.user ? state.user.email : "ग्रुप सदस्य", title, url, likes: 0, comments: [], time: nowFormatted(), expiresAt: Date.now() + 30 * DAY_MS }); save(true);
-}
-function likeVideo(id) { const v = state.videos.find(x => x.id === id); if (v) { v.likes = (v.likes || 0) + 1; save(true); } }
-function commentVideo(id) { const t = prompt("कमेंट लिखें:"); const v = state.videos.find(x => x.id === id); if (v && t && t.trim()) { v.comments = v.comments || []; v.comments.push((state.user ? state.user.email : "ग्रुप सदस्य") + ": " + t.trim()); save(true); } }
-function selectLive(id) { state.selectedLiveId = id; save(true); }
-function setLiveBoardSide(side) { state.liveBoardSide = side; save(true); }
-function openCompletedMatch(id) { state.selectedCompletedId = state.selectedCompletedId === id ? null : id; state.completedBoardSide = "A"; save(true); }
-function setCompletedBoardSide(side) { state.completedBoardSide = side; save(true); }
-function saveIndiaNote() { state.indiaNote = document.getElementById("indiaNoteInput").value.trim(); save(true); }
-function addShopItem() {
-  const name = document.getElementById("shopName").value.trim();
-  const price = document.getElementById("shopPrice").value.trim() || "संपर्क करें";
-  const link = document.getElementById("shopLink").value.trim() || "https://whatsapp.com";
-  if (!name) return alert("सामान का नाम लिखें।");
-  state.shop = state.shop || []; state.shop.unshift({ id: Date.now(), name, price, link }); save(true);
-}
-function openWhatsAppChannel() { window.open(state.whatsappChannel || "https://whatsapp.com", "_blank", "noopener"); }
-function openTab(page) {
-  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("active", b.dataset.page === page));
-  document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === "page-" + page));
-  document.querySelectorAll("#bottomBar button").forEach(b => b.classList.toggle("active-b", b.dataset.bpage === page));
-  window.scrollTo({ top: 0, behavior: "instant" });
-}
-document.querySelectorAll("#tabs button").forEach(btn => btn.addEventListener("click", () => openTab(btn.dataset.page)));
-
-function renderAll() {
-  document.getElementById("profileCorner").textContent = state.user ? "👤 " + state.user.email : "👤 प्रोफ़ाइल";
+  function triggerAlert(match, kind, msg) {
+  const sig = (match ? match.id : "") + "|" + kind + "|" + msg;
+  if (sig === lastAlertSig) return;
+  lastAlertSig = sig;
   const banner = document.getElementById("liveAlertBanner");
-  if (state.lastAlert) { banner.style.display = "block"; banner.textContent = "🔔 " + state.lastAlert; }
-  const live = state.matches.filter(m => m.status === "LIVE");
-  document.getElementById("liveList").innerHTML = live.length ? live.map(m =>
-    '<button type="button" class="card" style="width:100%;text-align:left;background:#fff;border:2px solid var(--border);cursor:pointer;" onclick="selectLive(\'' + m.id + '\')"><div class="muted" style="text-align:center;font-weight:700;">' + (m.leagueName || m.mode) + '</div><div class="scoreboard-top"><div>' + roleTag(m,"A") + teamBadgeHTML(m.innings.A.name,"A") + '<strong>' + m.innings.A.name + '</strong><div class="score-big">' + m.innings.A.runs + '/' + m.innings.A.wickets + '</div><div class="over-pill">' + teamOverLine(m,"A") + '</div></div><div><span class="badge-live">LIVE</span><div class="muted" style="margin-top:4px;color:#E2E8F0;">Inn ' + (m.inningsNo || 1) + '</div></div><div>' + roleTag(m,"B") + teamBadgeHTML(m.innings.B.name,"B") + '<strong>' + m.innings.B.name + '</strong><div class="score-big">' + m.innings.B.runs + '/' + m.innings.B.wickets + '</div><div class="over-pill">' + teamOverLine(m,"B") + '</div></div></div></button>'
-  ).join("") : "अभी कोई लाइव मैच नहीं है।";
-
-  const active = live.find(m => m.id === state.selectedLiveId) || live[0];
-  const detail = document.getElementById("liveDetail");
-  if (active) {
-    const batSide = state.liveBoardSide === "B" ? "B" : "A", bowlSide = batSide === "A" ? "B" : "A";
-    detail.style.display = "block";
-    detail.innerHTML = '<div class="team-switch"><button type="button" class="' + (batSide==="A"?"active":"") + '" onclick="setLiveBoardSide(\'A\')">🏏 ' + active.innings.A.name + ' (' + active.innings.A.runs + '/' + active.innings.A.wickets + ')</button><button type="button" class="' + (batSide==="B"?"active":"") + '" onclick="setLiveBoardSide(\'B\')">🏏 ' + active.innings.B.name + ' (' + active.innings.B.runs + '/' + active.innings.B.wickets + ')</button></div>' + renderGoogleStyleCard(active.id, batSide, bowlSide, active.innings[batSide], active.innings[bowlSide], active.maxOvers, { editable: false, showSR: active.mode === "QUICK" ? !!state.showQuickSR : false });
-  } else detail.style.display = "none";
-
-  const q = live.find(m => m.mode === "QUICK");
-  if (q) {
-    const allowed = canScoreQuick(q), batSide = q.battingSide || "A", bowlSide = batSide === "A" ? "B" : "A";
-    const qp = document.getElementById("quickPanel"); qp.style.display = "block";
-    const innBanner = (q.awaitingSecondInnings && (q.inningsNo || 1) === 1) ? '<div class="inn-banner"><span>✅ पहली पारी समाप्त</span><button type="button" class="pitch-btn" onclick="startSecondInnings(\'' + q.id + '\')">नई पारी (Inn 2)</button></div>' : '';
-    qp.innerHTML = '<div class="scoreboard-top"><div>' + roleTag(q,"A") + teamBadgeHTML(q.innings.A.name,"A") + '<strong>' + q.innings.A.name + '</strong><div class="score-big">' + q.innings.A.runs + '/' + q.innings.A.wickets + '</div><div class="over-pill">' + teamOverLine(q,"A") + '</div></div><div class="muted" style="color:#E2E8F0;">Inn ' + q.inningsNo + '</div><div>' + roleTag(q,"B") + teamBadgeHTML(q.innings.B.name,"B") + '<strong>' + q.innings.B.name + '</strong><div class="score-big">' + q.innings.B.runs + '/' + q.innings.B.wickets + '</div><div class="over-pill">' + teamOverLine(q,"B") + '</div></div></div>' + innBanner + (!allowed ? '<div class="lock-note">🔒 लॉक है! <button type="button" class="warn-btn mini" onclick="claimHandoverPin(\'' + q.id + '\')">🔑 पिन डालें</button></div>' : '<div class="grid-pad">' + BALL_BUTTONS.map(t => '<button type="button" onclick="addBall(\'' + q.id + '\',\'' + t + '\')">' + t + '</button>').join("") + '</div><div class="row"><button type="button" class="secondary" onclick="undoBall(\'' + q.id + '\')">Undo</button><button type="button" class="secondary" onclick="adjustScore(\'' + q.id + '\',-1,0)">-1 रन</button><button type="button" class="secondary" onclick="adjustScore(\'' + q.id + '\',0,-1)">-1 विकेट</button><button type="button" class="secondary" onclick="toggleQuickSR()">S/R ' + (state.showQuickSR ? "OFF" : "ON") + '</button><button type="button" class="pitch-btn" onclick="startSecondInnings(\'' + q.id + '\')">Inn 2</button><button type="button" class="live-btn" onclick="finishMatch(\'' + q.id + '\')">खत्म</button></div>' + (state.user && state.user.uid === q.ownerUid ? '<div class="row" style="margin-top:6px;"><button type="button" class="secondary mini" onclick="setCustomHandoverPin(\'' + q.id + '\')">PIN सेट करें</button><button type="button" class="secondary mini" onclick="revokeHandover(\'' + q.id + '\')">PIN बंद</button>' + (q.handoverPin ? '<strong>PIN: ' + q.handoverPin + '</strong>' : '') + '</div>' : '')) + renderGoogleStyleCard(q.id, batSide, bowlSide, q.innings[batSide], q.innings[bowlSide], q.maxOvers, { editable: false, showSR: !!state.showQuickSR });
+  if (banner) {
+    banner.textContent = msg;
+    banner.style.display = "block";
+    clearTimeout(window._alertTimer);
+    window._alertTimer = setTimeout(function () { banner.style.display = "none"; }, 5000);
   }
-
-  const p = live.find(m => m.mode === "PLAYER");
-  if (p) {
-    const allowed = canScorePlayer(p), batSide = p.battingSide || "A", bowlSide = batSide === "A" ? "B" : "A";
-    const pp = document.getElementById("playerPanel"); pp.style.display = "block";
-    const pInnBanner = (p.awaitingSecondInnings && (p.inningsNo || 1) === 1) ? '<div class="inn-banner"><span>✅ पहली पारी समाप्त</span><button type="button" class="pitch-btn" onclick="startSecondInnings(\'' + p.id + '\')">नई पारी (Inn 2)</button></div>' : '';
-    pp.innerHTML = '<div class="scoreboard-top"><div>' + roleTag(p,"A") + teamBadgeHTML(p.innings.A.name,"A") + '<strong>' + p.innings.A.name + '</strong><div class="score-big">' + p.innings.A.runs + '/' + p.innings.A.wickets + '</div><div class="over-pill">' + teamOverLine(p,"A") + '</div></div><div class="muted" style="color:#E2E8F0;">Inn ' + p.inningsNo + '</div><div>' + roleTag(p,"B") + teamBadgeHTML(p.innings.B.name,"B") + '<strong>' + p.innings.B.name + '</strong><div class="score-big">' + p.innings.B.runs + '/' + p.innings.B.wickets + '</div><div class="over-pill">' + teamOverLine(p,"B") + '</div></div></div>' + pInnBanner + (!allowed ? '<div class="lock-note">🔒 सिर्फ़ ' + p.ownerUid + ' स्कोर कर सकता है।</div>' : '<div class="grid-pad">' + BALL_BUTTONS.map(t => '<button type="button" onclick="addBall(\'' + p.id + '\',\'' + t + '\')">' + t + '</button>').join("") + '</div><div class="row"><button type="button" class="secondary" onclick="undoBall(\'' + p.id + '\')">Undo</button><button type="button" class="secondary" onclick="adjustScore(\'' + p.id + '\',-1,0)">-1 रन</button><button type="button" class="secondary" onclick="adjustScore(\'' + p.id + '\',0,-1)">-1 विकेट</button><button type="button" class="pitch-btn" onclick="startSecondInnings(\'' + p.id + '\')">Inn 2</button><button type="button" class="live-btn" onclick="finishMatch(\'' + p.id + '\')">खत्म</button></div>') + renderGoogleStyleCard(p.id, batSide, bowlSide, p.innings[batSide], p.innings[bowlSide], p.maxOvers, { editable: allowed, showSR: false }) + (p.format === "LEAGUE" ? '<table><tr><th>टीम</th><th>पॉइंट्स</th></tr><tr><td>' + p.innings.A.name + '</td><td>' + (p.points?.A || 0) + '</td></tr><tr><td>' + p.innings.B.name + '</td><td>' + (p.points?.B || 0) + '</td></tr></table>' : '');
+  playAlertTone(kind);
+  if (kind === "six") showEventCallout("six", "🚀 छक्का! SIX!");
+  else if (kind === "four") showEventCallout("four", "🏏 चौका! FOUR!");
+  else if (kind === "wicket") showEventCallout("out", "☝️ विकेट! OUT!");
+  else if (kind === "noball") showEventCallout("nb", "🚨 नो बॉल! NO BALL!");
+  if ("Notification" in window && Notification.permission === "granted") {
+    try { new Notification("क्रिकेट गांव लाइव", { body: msg }); } catch (e) {}
   }
-
-  document.getElementById("photoList").innerHTML = state.photos.map(x => '<div class="card"><strong>👤 ' + x.author + '</strong><div class="muted">' + x.time + '</div><div>' + x.caption + '</div><img class="feed-img" src="' + x.src + '" /><div class="row" style="margin-top:8px;"><button type="button" class="secondary mini" onclick="likePhoto(' + x.id + ')">👍 ' + x.likes + '</button><button type="button" class="secondary mini" onclick="commentPhoto(' + x.id + ')">💬 ' + x.comments.length + '</button></div></div>').join("");
-  document.getElementById("videoList").innerHTML = state.videos.map(v => '<div class="card"><strong>🎬 ' + v.title + '</strong><div class="muted">' + v.author + ' • ' + v.time + '</div><video class="feed-video" src="' + v.url + '" controls preload="metadata"></video><div class="row" style="margin-top:8px;"><button type="button" class="secondary mini" onclick="likeVideo(' + v.id + ')">👍 ' + (v.likes || 0) + '</button><button type="button" class="secondary mini" onclick="commentVideo(' + v.id + ')">💬 ' + ((v.comments && v.comments.length) || 0) + '</button></div></div>').join("");
-
-  const now = Date.now();
-  const done = state.matches.filter(m => m.status === "COMPLETED" && (!m.expiresAt || m.expiresAt > now));
-  document.getElementById("completedList").innerHTML = done.length ? done.map(m => {
-    const daysLeft = m.expiresAt ? Math.max(1, Math.ceil((m.expiresAt - now) / DAY_MS)) : 30;
-    const isOpen = state.selectedCompletedId === m.id;
-    return '<button type="button" class="card" style="width:100%;text-align:left;background:#fff;border:2px solid ' + (isOpen ? 'var(--d11-red)' : 'var(--border)') + ';cursor:pointer;" onclick="openCompletedMatch(\'' + m.id + '\')"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;"><strong>' + m.innings.A.name + ' (' + m.innings.A.runs + '/' + m.innings.A.wickets + ') vs ' + m.innings.B.name + ' (' + m.innings.B.runs + '/' + m.innings.B.wickets + ')</strong><span class="badge-done">विजेता: ' + (m.winner || "—") + '</span></div><div class="muted" style="margin-top:4px;">' + (m.leagueName || m.mode) + ' • ' + m.completedAt + ' • ' + daysLeft + ' दिन बाकी • <strong>' + (isOpen ? 'बंद करें ▲' : 'अंदर खोलें ▼') + '</strong></div></button>';
-  }).join("") : "कोई पूरा हुआ मैच नहीं मिला।";
-
-  const doneActive = done.find(m => m.id === state.selectedCompletedId);
-  const cd = document.getElementById("completedDetail");
-  if (cd) {
-    if (doneActive) {
-      const batSide = state.completedBoardSide === "B" ? "B" : "A", bowlSide = batSide === "A" ? "B" : "A";
-      cd.style.display = "block";
-      cd.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;"><strong>📊 ' + doneActive.innings.A.name + ' vs ' + doneActive.innings.B.name + '</strong><button type="button" class="secondary mini" onclick="openCompletedMatch(\'' + doneActive.id + '\')">बंद करें ✕</button></div><div class="team-switch"><button type="button" class="' + (batSide==="A"?"active":"") + '" onclick="setCompletedBoardSide(\'A\')">🏏 ' + doneActive.innings.A.name + '</button><button type="button" class="' + (batSide==="B"?"active":"") + '" onclick="setCompletedBoardSide(\'B\')">🏏 ' + doneActive.innings.B.name + '</button></div>' + renderGoogleStyleCard(doneActive.id, batSide, bowlSide, doneActive.innings[batSide], doneActive.innings[bowlSide], doneActive.maxOvers, { editable: false, showSR: true });
-    } else cd.style.display = "none";
-  }
-
-  document.getElementById("indiaNoteDisplay").textContent = state.indiaNote || "अभी कोई इंडिया मैच नोट सेव नहीं है।";
-  document.getElementById("shopList").innerHTML = (state.shop || []).map(it => '<div class="shop-item"><strong>' + it.name + '</strong><div class="muted" style="margin:4px 0;">' + it.price + '</div><a href="' + it.link + '" target="_blank" rel="noopener">खरीदें →</a></div>').join("");
 }
+function openProfileModal() {
+  const m = document.getElementById("profileModal");
+  const st = document.getElementById("profileStatusText");
+  const inp = document.getElementById("emailInput");
+  if (st) st.textContent = state.user ? ("लॉगिन: " + state.user.email) : "लॉगिन नहीं है।";
+  if (inp && state.user) inp.value = state.user.email || "";
+  if (m) m.classList.add("open");
+}
+function closeProfileModal() {
+  const m = document.getElementById("profileModal");
+  if (m) m.classList.remove("open");
+}
+  function syncProfileHeader() {
+  const el = document.getElementById("profileCorner");
+  if (!el) return;
+  if (state.user && state.user.email) {
+    const label = state.user.email.split("@")[0];
+    el.textContent = "👤 " + label;
+    el.title = state.user.email;
+  } else {
+    el.textContent = "👤 प्रोफ़ाइल";
+    el.title = "Gmail से लॉगिन करें";
+  }
+}
+function loginWithGoogle() {
+  if (firebaseAuth && firebase.auth && firebase.auth.GoogleAuthProvider) {
+    const provider = new firebase.auth.GoogleAuthProvider();
+    firebaseAuth.signInWithPopup(provider).then(function (res) {
+      const email = res && res.user && res.user.email ? res.user.email : "";
+      if (email) {
+        state.user = { email: email, provider: "google" };
+        saveState();
+        syncProfileHeader();
+        closeProfileModal();
+        alert("Google से लॉगिन हो गया: " + email);
+      }
+    }).catch(function () {
+      alert("Google पॉपअप नहीं खुला। नीचे Gmail लिखकर सेव करें।");
+    });
+  } else {
+    alert("Firebase Auth कॉन्फ़िगर नहीं है। नीचे Gmail लिखकर सेव करें।");
+  }
+}
+function loginUser() {
+  const inp = document.getElementById("emailInput");
+  const email = String(inp && inp.value || "").trim().toLowerCase();
+  if (!email || email.indexOf("@") < 1) {
+    alert("कृपया सही Gmail ID डालें।");
+    return;
+  }
+  state.user = { email: email, provider: "email" };
+  saveState();
+  syncProfileHeader();
+  closeProfileModal();
+}
+function isMatchUnlocked(matchId) {
+  return Boolean(state.unlockedMatches && state.unlockedMatches[matchId]);
+}
+function cornerPinAction() {
+  const current = prompt("वर्तमान या मास्टर PIN डालें (4-8 अंक):");
+  if (current === null) return;
+  if (!isValidPin(current)) {
+    alert("गलत PIN!");
+    return;
+  }
+  const nextPin = prompt("नया PIN डालें (4-8 अंक, या खाली छोड़ दें):");
+  if (nextPin && /^\d{4,8}$/.test(nextPin.trim())) {
+    state.pinHash = hashPin(nextPin.trim());
+    saveState();
+    alert("नया PIN सेव हो गया।");
+  } else {
+    alert("PIN सत्यापित हो गया।");
+  }
+}
+function ensureMatchUnlocked(matchId) {
+  if (isMatchUnlocked(matchId)) return true;
+  const pin = prompt("इस मैच का स्कोर बदलने के लिए PIN डालें:");
+  if (pin === null) return false;
+  if (!isValidPin(pin)) {
+    alert("गलत PIN!");
+    return false;
+  }
+  state.unlockedMatches[matchId] = true;
+  saveState();
+  renderAll();
+  return true;
+}
+function initFirebaseSync() {
+  try {
+    if (!window.firebase || !FIREBASE_CONFIG.databaseURL) return;
+    if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+    if (firebase.auth) firebaseAuth = firebase.auth();
+    const db = firebase.database();
+    dbRef = db.ref("cricket_gaon_2027_state");
+    dbRef.on("value", function (snap) {
+      const remote = snap.val();
+      if (!remote || typeof remote !== "object") return;
+      const remoteTime = Number(remote.updatedAt || 0);
+      const localTime = Number(state.updatedAt || 0);
+      if (remoteTime > localTime) {
+        isApplyingRemote = true;
+        const keepUnlocked = state.unlockedMatches || {};
+        state = Object.assign(defaultState(), remote, {
+          unlockedMatches: keepUnlocked,
+          matches: Array.isArray(remote.matches) ? remote.matches : [],
+          photos: Array.isArray(remote.photos) ? remote.photos : [],
+          videos: Array.isArray(remote.videos) ? remote.videos : []
+        });
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        renderAll();
+        isApplyingRemote = false;
+      }
+    });
+  } catch (e) {}
+}
+  function makeMatch(mode, teamA, teamB, tossWin, tossChoice, overs) {
+  const a = String(teamA || "टीम A").trim() || "टीम A";
+  const b = String(teamB || "टीम B").trim() || "टीम B";
+  const battingFirst = (tossWin === "B" && tossChoice === "Batting") || (tossWin === "A" && tossChoice === "Bowling") ? b : a;
+  const bowlingFirst = battingFirst === a ? b : a;
+  const totalOvers = Math.max(1, Math.min(50, Number(overs || 8)));
+  const id = "m_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+  const match = {
+    id: id,
+    mode: mode,
+    teamA: a,
+    teamB: b,
+    tossText: (tossWin === "B" ? b : a) + " ने टॉस जीतकर " + (tossChoice === "Batting" ? "बैटिंग" : "बॉलिंग") + " चुनी",
+    oversLimit: totalOvers,
+    status: "live",
+    createdAt: Date.now(),
+    completedAt: null,
+    activeInnings: 0,
+    target: null,
+    resultText: "",
+    avatars: {},
+    innings: [
+      { battingTeam: battingFirst, bowlingTeam: bowlingFirst, runs: 0, wickets: 0, balls: 0, extras: 0, striker: "बल्लेबाज़ 1", nonStriker: "बल्लेबाज़ 2", bowler: "गेंदबाज़ 1", batters: {}, bowlers: {}, ballLog: [], fallOfWickets: [] },
+      { battingTeam: bowlingFirst, bowlingTeam: battingFirst, runs: 0, wickets: 0, balls: 0, extras: 0, striker: "बल्लेबाज़ 1", nonStriker: "बल्लेबाज़ 2", bowler: "गेंदबाज़ 1", batters: {}, bowlers: {}, ballLog: [], fallOfWickets: [] }
+    ]
+  };
+  ensurePlayerStats(match.innings[0]);
+  ensurePlayerStats(match.innings[1]);
+  return match;
+}
+function ensurePlayerStats(inn) {
+  if (!inn.batters) inn.batters = {};
+  if (!inn.bowlers) inn.bowlers = {};
+  if (!Array.isArray(inn.ballLog)) inn.ballLog = [];
+  if (!Array.isArray(inn.fallOfWickets)) inn.fallOfWickets = [];
+  [inn.striker, inn.nonStriker].forEach(function (name) {
+    if (name && !inn.batters[name]) inn.batters[name] = { runs: 0, balls: 0, fours: 0, sixes: 0, out: false, dismissal: "" };
+  });
+  if (inn.bowler && !inn.bowlers[inn.bowler]) inn.bowlers[inn.bowler] = { balls: 0, runs: 0, wickets: 0, maidens: 0, currentOverRuns: 0 };
+}
+function createQuickMatch() {
+  const m = makeMatch("quick", document.getElementById("qTeamA").value, document.getElementById("qTeamB").value, document.getElementById("qTossWin").value, document.getElementById("qTossChoice").value, document.getElementById("qOvers").value);
+  state.matches.unshift(m);
+  state.unlockedMatches[m.id] = true;
+  selectedLiveMatchId = m.id;
+  saveState();
+  switchTab("quick");
+  renderAll();
+}
+function createPlayerMatch() {
+  const m = makeMatch("player", document.getElementById("pTeamA").value, document.getElementById("pTeamB").value, document.getElementById("pTossWin").value, document.getElementById("pTossChoice").value, document.getElementById("pOvers").value);
+  state.matches.unshift(m);
+  state.unlockedMatches[m.id] = true;
+  selectedLiveMatchId = m.id;
+  saveState();
+  switchTab("player");
+  renderAll();
+}
+function recordBall(matchId, eventType, runsVal) {
+  if (!ensureMatchUnlocked(matchId)) return;
+  const m = (state.matches || []).find(function (x) { return x.id === matchId; });
+  if (!m || m.status === "completed") return;
+  const inn = m.innings[m.activeInnings];
+  if (!inn) return;
+  ensurePlayerStats(inn);
+  const striker = inn.batters[inn.striker] || { runs: 0, balls: 0, fours: 0, sixes: 0, out: false, dismissal: "" };
+  const bowler = inn.bowlers[inn.bowler] || { balls: 0, runs: 0, wickets: 0, maidens: 0, currentOverRuns: 0 };
+  const maxBalls = m.oversLimit * 6;
+  let legalBall = true;
+  let label = "";
+  let alertKind = "";
+  let alertMsg = "";
+
+  if (eventType === "run") {
+    const r = Number(runsVal || 0);
+    inn.runs += r;
+    inn.balls += 1;
+    striker.runs += r;
+    striker.balls += 1;
+    if (r === 4) { striker.fours += 1; alertKind = "four"; alertMsg = m.teamA + " vs " + m.teamB + ": " + inn.striker + " का चौका!"; }
+    if (r === 6) { striker.sixes += 1; alertKind = "six"; alertMsg = m.teamA + " vs " + m.teamB + ": " + inn.striker + " का छक्का!"; }
+    bowler.runs += r;
+    bowler.balls += 1;
+    bowler.currentOverRuns += r;
+    label = String(r);
+    if (r % 2 === 1) { const tmp = inn.striker; inn.striker = inn.nonStriker; inn.nonStriker = tmp; }
+  } else if (eventType === "wide" || eventType === "noball") {
+    legalBall = false;
+    const extraRuns = 1 + Number(runsVal || 0);
+    inn.runs += extraRuns;
+    inn.extras += extraRuns;
+    bowler.runs += extraRuns;
+    bowler.currentOverRuns += extraRuns;
+    label = eventType === "wide" ? (extraRuns > 1 ? "WD+" + (extraRuns - 1) : "WD") : (extraRuns > 1 ? "NB+" + (extraRuns - 1) : "NB");
+    if (eventType === "noball") { alertKind = "noball"; alertMsg = m.teamA + " vs " + m.teamB + ": नो बॉल!"; }
+  } else if (eventType === "bye" || eventType === "legbye") {
+    const r = Math.max(1, Number(runsVal || 1));
+    inn.runs += r;
+    inn.extras += r;
+    inn.balls += 1;
+    striker.balls += 1;
+    bowler.balls += 1;
+    label = (eventType === "bye" ? "B" : "LB") + r;
+    if (r % 2 === 1) { const tmp = inn.striker; inn.striker = inn.nonStriker; inn.nonStriker = tmp; }
+  } else if (eventType === "wicket") {
+    inn.wickets += 1;
+    inn.balls += 1;
+    striker.balls += 1;
+    striker.out = true;
+    striker.dismissal = "आउट";
+    bowler.balls += 1;
+    bowler.wickets += 1;
+    label = "W";
+    inn.fallOfWickets.push(inn.runs + "-" + inn.wickets + " (" + inn.striker + ", " + fmtOvers(inn.balls) + ")");
+    alertKind = "wicket";
+    alertMsg = m.teamA + " vs " + m.teamB + ": " + inn.striker + " आउट! (" + inn.runs + "/" + inn.wickets + ")";
+    const nextBat = prompt("नए बल्लेबाज़ का नाम लिखें:", "बल्लेबाज़ " + (Object.keys(inn.batters).length + 1));
+    inn.striker = (nextBat && nextBat.trim()) ? nextBat.trim() : ("बल्लेबाज़ " + (Object.keys(inn.batters).length + 1));
+    ensurePlayerStats(inn);
+  }
+
+  inn.batters[Object.keys(inn.batters).find(function (k) { return inn.batters[k] === striker; }) || inn.striker] = striker;
+  inn.ballLog.push({ over: Math.floor(Math.max(0, inn.balls - 1) / 6) + 1, label: label, type: eventType, bowler: inn.bowler });
+
+  if (legalBall && inn.balls > 0 && inn.balls % 6 === 0) {
+    if (bowler.currentOverRuns === 0) bowler.maidens += 1;
+    bowler.currentOverRuns = 0;
+    const tmp = inn.striker;
+    inn.striker = inn.nonStriker;
+    inn.nonStriker = tmp;
+    if (inn.balls < maxBalls && m.status === "live") {
+      const nextBowl = prompt("अगले ओवर के गेंदबाज़ का नाम लिखें:", inn.bowler);
+      if (nextBowl && nextBowl.trim()) {
+        inn.bowler = nextBowl.trim();
+        ensurePlayerStats(inn);
+      }
+    }
+  }
+
+  if (m.activeInnings === 0 && (inn.balls >= maxBalls || inn.wickets >= 10)) {
+    m.target = inn.runs + 1;
+    m.activeInnings = 1;
+    ensurePlayerStats(m.innings[1]);
+  } else if (m.activeInnings === 1) {
+    const inn1 = m.innings[0];
+    const target = m.target || (inn1.runs + 1);
+    if (inn.runs >= target) {
+      m.status = "completed";
+      m.completedAt = Date.now();
+      m.resultText = inn.battingTeam + " ने " + (10 - inn.wickets) + " विकेट से मैच जीता!";
+    } else if (inn.balls >= maxBalls || inn.wickets >= 10) {
+      m.status = "completed";
+      m.completedAt = Date.now();
+      if (inn.runs === target - 1) m.resultText = "मैच टाई (बराबर) रहा!";
+      else m.resultText = inn1.battingTeam + " ने " + (target - 1 - inn.runs) + " रन से मैच जीता!";
+    }
+  }
+
+  saveState();
+  renderAll();
+  if (alertKind) triggerAlert(m, alertKind, alertMsg);
+}
+function editPlayerNames(matchId) {
+  if (!ensureMatchUnlocked(matchId)) return;
+  const m = (state.matches || []).find(function (x) { return x.id === matchId; });
+  if (!m) return;
+  const inn = m.innings[m.activeInnings];
+  const s = prompt("स्ट्राइकर का नाम:", inn.striker);
+  if (s && s.trim()) inn.striker = s.trim();
+  const ns = prompt("नॉन-स्ट्राइकर का नाम:", inn.nonStriker);
+  if (ns && ns.trim()) inn.nonStriker = ns.trim();
+  const b = prompt("गेंदबाज़ का नाम:", inn.bowler);
+  if (b && b.trim()) inn.bowler = b.trim();
+  ensurePlayerStats(inn);
+  saveState();
+  renderAll();
+}
+function undoLastBall(matchId) {
+  if (!ensureMatchUnlocked(matchId)) return;
+  const m = (state.matches || []).find(function (x) { return x.id === matchId; });
+  if (!m) return;
+  const inn = m.innings[m.activeInnings];
+  if (!inn || !inn.ballLog.length) return;
+  inn.ballLog.pop();
+  if (inn.balls > 0) inn.balls -= 1;
+  saveState();
+  renderAll();
+}
+function finishMatchNow(matchId) {
+  if (!ensureMatchUnlocked(matchId)) return;
+  const m = (state.matches || []).find(function (x) { return x.id === matchId; });
+  if (!m) return;
+  m.status = "completed";
+  m.completedAt = Date.now();
+  if (!m.resultText) {
+    const i0 = m.innings[0], i1 = m.innings[1];
+    if (i1.runs > i0.runs) m.resultText = i1.battingTeam + " विजयी";
+    else if (i0.runs > i1.runs) m.resultText = i0.battingTeam + " विजयी";
+    else m.resultText = "मैच समाप्त";
+  }
+  saveState();
+  renderAll();
+}
+function renderScoreboardHero(m) {
+  const i0 = m.innings[0], i1 = m.innings[1];
+  const active = m.innings[m.activeInnings] || i0;
+  const cA = getTeamColor(m.teamA, 0);
+  const cB = getTeamColor(m.teamB, 1);
+  const innA = i0.battingTeam === m.teamA ? i0 : i1;
+  const innB = i0.battingTeam === m.teamB ? i0 : i1;
+  return "<div class='scoreboard-top'>" +
+    "<div><div class='team-logo' style='background:" + cA + "'>" + esc(m.teamA.slice(0, 2).toUpperCase()) + "</div><div class='role-tag'>" + esc(m.teamA) + "</div><div class='score-big'>" + innA.runs + "/" + innA.wickets + "</div><div class='over-pill'>ओवर " + fmtOvers(innA.balls) + "/" + m.oversLimit + "</div></div>" +
+    "<div><span class='" + (m.status === "completed" ? "badge-done" : "badge-live") + "'>" + (m.status === "completed" ? "पूर्ण" : "LIVE") + "</span>" + (m.target ? "<div class='over-pill' style='margin-top:8px;'>लक्ष्य " + m.target + "</div>" : "") + (m.resultText ? "<div class='muted' style='color:#FDE047;margin-top:6px;font-weight:800;'>" + esc(m.resultText) + "</div>" : "") + "</div>" +
+    "<div><div class='team-logo' style='background:" + cB + "'>" + esc(m.teamB.slice(0, 2).toUpperCase()) + "</div><div class='role-tag'>" + esc(m.teamB) + "</div><div class='score-big'>" + innB.runs + "/" + innB.wickets + "</div><div class='over-pill'>ओवर " + fmtOvers(innB.balls) + "/" + m.oversLimit + "</div></div>" +
+    "</div>" +
+    "<div class='muted' style='margin-top:6px;'>" + esc(m.tossText) + " • वर्तमान पारी: " + esc(active.battingTeam) + "</div>";
+}
+function renderScorecardAndEconomy(m) {
+  const inn = m.innings[m.activeInnings] || m.innings[0];
+  ensurePlayerStats(inn);
+  const showSR = Boolean(state.showStrikeRate);
+  let html = "<div class='g-card'><strong>बल्लेबाज़ी (" + esc(inn.battingTeam) + ")</strong>";
+  Object.keys(inn.batters).forEach(function (name) {
+    const b = inn.batters[name];
+    const isStrike = name === inn.striker && !b.out;
+    const sr = b.balls > 0 ? ((b.runs / b.balls) * 100).toFixed(1) : "0.0";
+    html += "<div class='g-row" + (b.out ? " out-row" : "") + "'>" +
+      "<div class='player-cell'>" + avatarHtml(m.id, name, getPlayerAvatar(m, name)) + "<div><strong>" + esc(name) + (isStrike ? " *" : "") + "</strong><div class='muted'>" + (b.out ? "आउट" : "नॉट आउट") + " • 4s:" + b.fours + " 6s:" + b.sixes + "</div></div></div>" +
+      "<div><strong>" + b.runs + "</strong> (" + b.balls + ")" + (showSR ? " <span class='muted'>SR " + sr + "</span>" : "") + "</div></div>";
+  });
+  html += "<div class='g-meta'><span>अतिरिक्त (Extras)</span><strong>" + inn.extras + "</strong></div>";
+  if (inn.fallOfWickets.length) html += "<div class='fow-box'><strong>विकेट पतन:</strong> " + esc(inn.fallOfWickets.join(", ")) + "</div>";
+  html += "</div>";
+
+  html += "<div class='g-card'><strong>गेंदबाज़ी व इकोनॉमी (" + esc(inn.bowlingTeam) + ")</strong>";
+  Object.keys(inn.bowlers).forEach(function (name) {
+    const bw = inn.bowlers[name];
+    const oversFloat = bw.balls / 6;
+    const econ = oversFloat > 0 ? (bw.runs / oversFloat).toFixed(2) : "0.00";
+    html += "<div class='g-row'>" +
+      "<div class='player-cell'>" + avatarHtml(m.id, name, getPlayerAvatar(m, name)) + "<div><strong>" + esc(name) + (name === inn.bowler ? " (गेंदबाज़)" : "") + "</strong><div class='muted'>ओवर " + fmtOvers(bw.balls) + " • W: " + bw.wickets + " • R: " + bw.runs + "</div></div></div>" +
+      "<span class='econ-corner'>Econ " + econ + "</span></div>";
+  });
+  html += "</div>";
+
+  const byOver = {};
+  (inn.ballLog || []).forEach(function (item) {
+    const k = item.over || 1;
+    if (!byOver[k]) byOver[k] = [];
+    byOver[k].push(item);
+  });
+  const overKeys = Object.keys(byOver);
+  if (overKeys.length) {
+    html += "<div class='g-card'><strong>ओवर वाइज़ बॉल ट्रेल</strong>";
+    overKeys.forEach(function (ov) {
+      html += "<div class='over-box'><div class='over-head'><strong>ओवर " + ov + "</strong></div><div class='ball-trail'>";
+      byOver[ov].forEach(function (bl) {
+        const cls = bl.label === "6" ? "six" : bl.label === "4" ? "four" : bl.label === "W" ? "out" : (bl.type === "wide" || bl.type === "noball") ? "extra" : (bl.type === "bye" || bl.type === "legbye") ? "bye" : "";
+        html += "<span class='ball-chip " + cls + "'>" + esc(bl.label) + "</span>";
+      });
+      html += "</div></div>";
+    });
+    html += "</div>";
+  }
+  return html;
+}
+function renderMatchControls(m) {
+  if (m.status === "completed") return "<div class='lock-note'>यह मैच पूरा हो चुका है और 30 दिन तक सुरक्षित है।</div>";
+  const unlocked = isMatchUnlocked(m.id);
+  let html = "";
+  if (!unlocked) {
+    html += "<div class='lock-note'>स्कोर बदलने के लिए 1-बार PIN ज़रूरी है। <button type='button' class='warn-btn mini' onclick=\"ensureMatchUnlocked('" + m.id + "')\">PIN अनलॉक करें</button></div>";
+  }
+  html += "<div class='grid-pad'>" +
+    "<button type='button' class='pitch-btn' onclick=\"recordBall('" + m.id + "','run',0)\">0</button>" +
+    "<button type='button' class='pitch-btn' onclick=\"recordBall('" + m.id + "','run',1)\">1</button>" +
+    "<button type='button' class='pitch-btn' onclick=\"recordBall('" + m.id + "','run',2)\">2</button>" +
+    "<button type='button' class='pitch-btn' onclick=\"recordBall('" + m.id + "','run',3)\">3</button>" +
+    "<button type='button' class='info-btn' onclick=\"recordBall('" + m.id + "','run',4)\">4</button>" +
+    "<button type='button' class='gold-btn' onclick=\"recordBall('" + m.id + "','run',6)\">6</button>" +
+    "<button type='button' class='live-btn' onclick=\"recordBall('" + m.id + "','wicket',0)\">OUT</button>" +
+    "<button type='button' class='warn-btn' onclick=\"recordBall('" + m.id + "','wide',0)\">WD</button>" +
+    "<button type='button' class='warn-btn' onclick=\"recordBall('" + m.id + "','noball',0)\">NB</button>" +
+    "<button type='button' class='secondary' onclick=\"recordBall('" + m.id + "','bye',1)\">B1</button>" +
+    "<button type='button' class='secondary' onclick=\"recordBall('" + m.id + "','legbye',1)\">LB1</button>" +
+    "</div>" +
+    "<div class='row'>" +
+    "<button type='button' class='secondary mini' onclick=\"editPlayerNames('" + m.id + "')\">खिलाड़ी नाम बदलें</button>" +
+    "<button type='button' class='secondary mini' onclick=\"undoLastBall('" + m.id + "')\">Undo</button>" +
+    "<button type='button' class='secondary mini' onclick=\"toggleStrikeRate()\">S/R: " + (state.showStrikeRate ? "ON" : "OFF") + "</button>" +
+    "<button type='button' class='live-btn mini' onclick=\"finishMatchNow('" + m.id + "')\">मैच समाप्त करें</button>" +
+    "</div>";
+  return html;
+}
+function toggleStrikeRate() {
+  state.showStrikeRate = !state.showStrikeRate;
+  saveState();
+  renderAll();
+}
+function renderLive() {
+  const liveMatches = (state.matches || []).filter(function (m) { return m.status !== "completed"; });
+  const listEl = document.getElementById("liveList");
+  const detEl = document.getElementById("liveDetail");
+  if (!liveMatches.length) {
+    listEl.innerHTML = "अभी कोई लाइव मैच नहीं है।";
+    detEl.style.display = "none";
+    return;
+  }
+  if (!selectedLiveMatchId || !liveMatches.some(function (m) { return m.id === selectedLiveMatchId; })) {
+    selectedLiveMatchId = liveMatches[0].id;
+  }
+  listEl.innerHTML = liveMatches.map(function (m) {
+    const active = m.id === selectedLiveMatchId;
+    return "<button type='button' class='" + (active ? "live-btn" : "secondary") + " mini' style='margin:3px;' onclick=\"selectLiveMatch('" + m.id + "')\">" + esc(m.teamA + " vs " + m.teamB) + "</button>";
+  }).join("");
+  const current = liveMatches.find(function (m) { return m.id === selectedLiveMatchId; }) || liveMatches[0];
+  detEl.style.display = "block";
+  detEl.innerHTML = renderScoreboardHero(current) + renderMatchControls(current) + renderScorecardAndEconomy(current);
+}
+function selectLiveMatch(id) {
+  selectedLiveMatchId = id;
+  renderLive();
+}
+function renderModePanel(mode, panelId) {
+  const panel = document.getElementById(panelId);
+  const m = (state.matches || []).find(function (x) { return x.mode === mode && x.status !== "completed"; }) || (state.matches || []).find(function (x) { return x.mode === mode; });
+  if (!m) { panel.style.display = "none"; return; }
+  panel.style.display = "block";
+  panel.innerHTML = renderScoreboardHero(m) + renderMatchControls(m) + renderScorecardAndEconomy(m);
+}
+function pruneExpiredCompleted() {
+  const now = Date.now();
+  const before = (state.matches || []).length;
+  state.matches = (state.matches || []).filter(function (m) {
+    if (m.status !== "completed") return true;
+    const t = Number(m.completedAt || m.createdAt || now);
+    return (now - t) <= THIRTY_DAYS_MS;
+  });
+  if (state.matches.length !== before) saveState();
+}
+function renderCompleted() {
+  pruneExpiredCompleted();
+  const done = (state.matches || []).filter(function (m) { return m.status === "completed"; });
+  const box = document.getElementById("completedList");
+  if (!done.length) { box.innerHTML = "अभी कोई कंप्लीट मैच नहीं है।"; return; }
+  box.innerHTML = done.map(function (m) {
+    const dt = new Date(m.completedAt || m.createdAt || Date.now()).toLocaleDateString("hi-IN");
+    return "<div class='card'>" + renderScoreboardHero(m) + "<div class='muted'>तारीख: " + dt + "</div>" + renderScorecardAndEconomy(m) + "</div>";
+  }).join("");
+}
+function readFileAsDataUrl(file, cb) {
+  if (!file) { cb(""); return; }
+  const r = new FileReader();
+  r.onload = function () { cb(String(r.result || "")); };
+  r.readAsDataURL(file);
+}
+function addPhotoPost() {
+  const cap = (document.getElementById("photoCaption").value || "").trim();
+  const f = document.getElementById("photoFile").files[0];
+  readFileAsDataUrl(f, function (src) {
+    if (!src && !cap) return;
+    state.photos.unshift({ id: "ph_" + Date.now(), caption: cap, src: src, author: state.user ? state.user.email : "अतिथि", time: new Date().toLocaleString("hi-IN") });
+    document.getElementById("photoCaption").value = "";
+    document.getElementById("photoFile").value = "";
+    saveState();
+    renderFeeds();
+  });
+}
+function addVideoPost() {
+  const cap = (document.getElementById("videoCaption").value || "").trim();
+  const f = document.getElementById("videoFile").files[0];
+  readFileAsDataUrl(f, function (src) {
+    if (!src && !cap) return;
+    state.videos.unshift({ id: "vd_" + Date.now(), caption: cap, src: src, author: state.user ? state.user.email : "अतिथि", time: new Date().toLocaleString("hi-IN") });
+    document.getElementById("videoCaption").value = "";
+    document.getElementById("videoFile").value = "";
+    saveState();
+    renderFeeds();
+  });
+}
+function openCamera(kind) {
+  const box = document.getElementById(kind === "photo" ? "camBoxPhoto" : "camBoxVideo");
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    alert("इस ब्राउज़र में कैमरा उपलब्ध नहीं है।");
+    return;
+  }
+  stopCamera();
+  box.style.display = "block";
+      box.innerHTML = "<video id='camLiveVid' autoplay playsinline style='width:100%;max-height:260px;border-radius:10px;background:#000;'></video><div class='row' style='margin-top:8px;'>" +
+    (kind === "photo" ? "<button type='button' class='pitch-btn' onclick='capturePhoto()'>फ़ोटो खींचें</button>" : "<button type='button' class='live-btn' onclick='startVideoRec()'>रिकॉर्ड शुरू</button><button type='button' class='warn-btn' onclick='stopVideoRec()'>सेव करें</button>") +
+    "<button type='button' class='secondary' onclick='stopCamera()'>बंद करें</button></div>";
+  navigator.mediaDevices.getUserMedia({ video: true, audio: kind === "video" }).then(function (stream) {
+    activeCamStream = stream;
+    const v = document.getElementById("camLiveVid");
+    if (v) v.srcObject = stream;
+  }).catch(function () { alert("कैमरा अनुमति नहीं मिली।"); });
+}
+function capturePhoto() {
+  const v = document.getElementById("camLiveVid");
+  if (!v) return;
+  const c = document.createElement("canvas");
+  c.width = v.videoWidth || 640;
+  c.height = v.videoHeight || 360;
+  c.getContext("2d").drawImage(v, 0, 0, c.width, c.height);
+  const src = c.toDataURL("image/jpeg", 0.82);
+  const cap = (document.getElementById("photoCaption").value || "कैमरा फ़ोटो").trim();
+  state.photos.unshift({ id: "ph_" + Date.now(), caption: cap, src: src, author: state.user ? state.user.email : "अतिथि", time: new Date().toLocaleString("hi-IN") });
+  stopCamera();
+  saveState();
+  renderFeeds();
+}
+function startVideoRec() {
+  if (!activeCamStream || !window.MediaRecorder) return;
+  activeCamChunks = [];
+  activeCamRecorder = new MediaRecorder(activeCamStream);
+  activeCamRecorder.ondataavailable = function (e) { if (e.data && e.data.size) activeCamChunks.push(e.data); };
+  activeCamRecorder.onstop = function () {
+    const blob = new Blob(activeCamChunks, { type: "video/webm" });
+    const r = new FileReader();
+    r.onload = function () {
+      const cap = (document.getElementById("videoCaption").value || "हाइलाइट वीडियो").trim();
+      state.videos.unshift({ id: "vd_" + Date.now(), caption: cap, src: String(r.result || ""), author: state.user ? state.user.email : "अतिथि", time: new Date().toLocaleString("hi-IN") });
+      stopCamera();
+      saveState();
+      renderFeeds();
+    };
+    r.readAsDataURL(blob);
+  };
+  activeCamRecorder.start();
+}
+function stopVideoRec() {
+  if (activeCamRecorder && activeCamRecorder.state !== "inactive") activeCamRecorder.stop();
+}
+function stopCamera() {
+  if (activeCamStream) {
+    activeCamStream.getTracks().forEach(function (t) { t.stop(); });
+    activeCamStream = null;
+  }
+  document.querySelectorAll(".cam-box").forEach(function (b) { b.style.display = "none"; b.innerHTML = ""; });
+}
+function renderFeeds() {
+  const pBox = document.getElementById("photoFeed");
+  pBox.innerHTML = (state.photos || []).map(function (p) {
+    return "<div class='card'><div><strong>" + esc(p.author) + "</strong> <span class='muted'>• " + esc(p.time) + "</span></div><div>" + esc(p.caption) + "</div>" + (p.src ? "<img class='feed-img' src='" + p.src + "' alt='photo' />" : "") + "</div>";
+  }).join("");
+  const vBox = document.getElementById("videoFeed");
+  vBox.innerHTML = (state.videos || []).map(function (v) {
+    return "<div class='card'><div><strong>" + esc(v.author) + "</strong> <span class='muted'>• " + esc(v.time) + "</span></div><div>" + esc(v.caption) + "</div>" + (v.src ? "<video class='feed-video' src='" + v.src + "' controls playsinline></video>" : "") + "</div>";
+  }).join("");
+}
+function switchTab(page) {
+  state.activeTab = page || "live";
+  document.querySelectorAll("#tabs button").forEach(function (b) { b.classList.toggle("active", b.dataset.page === state.activeTab); });
+  document.querySelectorAll(".bottom-bar button").forEach(function (b) { b.classList.toggle("active-b", b.dataset.page === state.activeTab); });
+  document.querySelectorAll(".page").forEach(function (sec) { sec.classList.toggle("active", sec.id === "page-" + state.activeTab); });
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+function renderAll() {
+  syncProfileHeader();
+  renderLive();
+  renderModePanel("quick", "quickPanel");
+  renderModePanel("player", "playerPanel");
+  renderFeeds();
+  renderCompleted();
+}
+document.querySelectorAll("#tabs button, .bottom-bar button").forEach(function (btn) {
+  btn.addEventListener("click", function () { switchTab(btn.dataset.page); });
+});
+switchTab(state.activeTab || "live");
 renderAll();
+initFirebaseSync();
 </script>
 </body>
 </html>
